@@ -92,22 +92,6 @@ The task, in his words: we say truth, justice, mercy and sacrifice are bound in 
 
 **Method.** Read, don't sweep. Sort each hit by whether it speaks of God or of us, against the chapter text (see the entry 37 warning), then redline.
 
-### 45. “To will good to another” — retranslating the Aquinas definition
-
-**✅ Settled 2026-09-29 — see entry 89** (“to will the good for another”; *amare* fixed; no credit to Aristotle, no claim Aquinas coined it). Move to Completed at the next tidy.
-
-*Opened 2026-09-19 at Patrick's request.*
-
-**The task, in his words:** consider using “love is to will good to another” instead of “willing the good of another” — a more literal translation, closer to what is meant by it, and one that makes more sense in the light of the book's definition.
-
-**The Latin supports him.** Latin has no article, so “*the* good” is a translator's addition, and *alicui* is a dative — good willed *to* someone, not the good *of* someone. “To will good to another” is the literal rendering.
-
-⚠ **Found while opening this todo — a real error to fix as part of it.** `chapter_05.md:67` gives the Latin as *amor est velle alicui bonum*. Aquinas's text is ***amare* est velle alicui bonum** — the infinitive “to love,” not the noun “love” (ST I-II q.26 a.4, respondeo, verified at corpusthomisticum.org). The correct Latin reads literally “*to love* is to will good to someone,” which is exactly Patrick's rendering. Also: Thomas attributes the line to Aristotle (“sicut Philosophus dicit in II Rhetoric.”), while line 67 calls it “St. Thomas Aquinas's” definition. That is defensible — it is the definition as the Christian tradition received it through Thomas — but the line should not imply he coined it.
-
-**Scope, counted 2026-09-19** (five English renderings, one Latin): `chapter_02.md:103` “to will the good”; `chapter_02.md:191` “willing the good of another”; `chapter_05.md:67` the Latin and “to will the good of another”; `chapter_09.md:43` “to will the good of another”; `chapter_13.md:54` “willing the good.” Check the Preface, Introduction and Epilogue too.
-
-**What it touches beyond wording.** Ch. 5 lines 69–73 parse the formula into two halves — “*the good*” (truth, justice, mercy) and “*for another*” (sacrifice). Dropping the article changes what that first half names, and *to* another rather than *for* or *of* another changes the second. Those lines, and `chapter_09.md:43` which recalls them, need rewriting together rather than a find-and-replace. Related: todo 43 (Ch. 9:43 inherits the *alicui*-carries-cost overreach fixed in Ch. 5) and todo 44 (sacrifice / self-gift) — the three should probably be settled in one sitting.
-
 ### 44. Sacrifice and self-gift — a deep dive on the two words, book-wide
 
 *Opened 2026-09-19 at Patrick's request, at the close of the Ch. 5 pass.*
