@@ -1,0 +1,14 @@
+#!/bin/sh
+# Book pre-commit hook (T2287). Enable once per clone:
+#   git config core.hooksPath .githooks
+# When a What Is Love chapter is staged, the canonical definition must be
+# word for word (no variant, no Oxford comma). Bypass only with Patrick's OK:
+#   git commit --no-verify
+BOOK=MyBooks/WhatIsLove/book1_v4
+if git diff --cached --name-only --diff-filter=ACM | grep -q "^$BOOK/chapters/.*\.md$"; then
+  python3 "$BOOK/bin/check_definition.py" --staged || {
+    echo "pre-commit: canonical definition check failed (see above)." >&2
+    exit 1
+  }
+fi
+exit 0
