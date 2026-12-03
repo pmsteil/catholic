@@ -409,3 +409,17 @@ Each note in `chapters/*.md` was checked for source, page or section, wording, f
 4. **Not verified (wording and time).** The episode exists: *The Word on Fire Show* 543, "Christian Charity vs. 'Suicidal Empathy'", 31 August 2026 (wordonfire.org; NCR and Baptist News Global coverage). wordonfire.org blocks automated reading and no transcript or YouTube copy was found, so the quoted words and "17:59" were not checked. Next: find the YouTube upload and run `bin/youtube transcript`. The Aquinas line "To love is to will the good of another" is CCC 1766 (quote cache).
 5. **Verified.** ST II-II q.159 a.1 (quote cache): "cruelty is directly opposed to clemency"; clemency inclines one "to mitigate punishment".
 6. **Partly verified.** CCC 2091 (quote cache) supports the despair sentence well. *Dives in Misericordia* 2 speaks of the modern mind that "tends to exclude from life and to remove from the human heart the very idea of mercy"; it does not speak of despair (summary read, not the full paragraph). No change proposed; Patrick may keep DM 2 as a "cf." or drop it.
+
+## FN-9. Chapter 9 (11 notes)
+
+1. **Verified.** Augustine, "you have made us for yourself, and our heart is restless until it rests in you" (CCC 30, quote cache PASS).
+2. **Verified.** Irenaeus, "the glory of God is man fully alive; moreover man's life is the vision of God" (CCC 294, PASS). The CCC footnote (Adv. haer. IV, 20, 7) was not reopened.
+3. **Verified.** CCC 1367 (PASS), quoting Trent, Session XXII, ch. 2.
+4. **Verified.** Augustine, "God created us without us: but he did not will to save us without us" (CCC 1847, PASS).
+5. **Verified.** *Sacramentum Caritatis* 51 (vatican.va): "In antiquity, missa simply meant 'dismissal.'" ... "The word 'dismissal' has come to imply a 'mission.'" The chapter paraphrases.
+6. **Verified.** *Martyrdom of Polycarp* 9 (newadvent.org/fathers/0102.htm), ANF 1 translation, verbatim.
+7. **Verified.** Ignatius, *Romans* 4 (newadvent.org/fathers/0107.htm), verbatim.
+8. **Fix proposed (text).** USCCB and Vatican News, 11 May 2023: Francis, meeting Tawadros II, announced the 21 martyrs (20 Egyptian Copts, one Ghanaian; Libya, 2015) "will be included" in the Roman Martyrology. The text said "added ... in 2023"; the date of the actual entry was not found (Aleteia, Feb 2024, shows the 15 February memorial in the Roman rite). **Not verified:** "who died praying" (no source found in this run).
+9. **Verified.** Tertullian, *Apology* 50 (newadvent.org/fathers/0301.htm), verbatim; c. 197.
+10. **Verified.** *Gaudium et Spes* 24 (vatican.va): "the only creature on earth which God willed for itself."
+11. **Verified, style points.** GS 24 "cannot fully find himself except through a sincere gift of himself" (verbatim; mid-sentence in the source, so lower-case "man"). CCC 1601 calls marriage a covenant but does not use the word "contract"; "(marriage as covenant, not contract)" is the author's gloss. Philippians 2:3 RSV not checked.
