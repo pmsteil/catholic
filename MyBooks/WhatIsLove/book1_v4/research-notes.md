@@ -383,3 +383,14 @@ Each note in `chapters/*.md` was checked for source, page or section, wording, f
 ## FN-5. Chapter 5 (1 note)
 
 1. **Verified.** Judges 17:6 and 21:25 (RSV, quote cache) carry the full refrain; 18:1 and 19:1 the opening clause ("In those days, when there was no king in Israel" at 19:1). Four occurrences, closing verse 21:25: right.
+
+## FN-6. Chapter 6 (8 notes)
+
+1. **Verified.** Barron, "Bridging a False Divide," *First Things*, April 2014: "God is not ens summum (highest being), but rather ipsum esse subsistens ... (the sheer act of "to be" itself)" (firstthings.com, seen in fragments).
+2. **Verified.** Leo XIV, address to the International Course of the Tribunal of the Roman Rota, 21 November 2025 (vatican.va): the block quote matches word for word. The note names the Rota correctly (see memory: the earlier "Roman Curia" error is fixed).
+3. **Verified.** Judges 21:25, 17:6, 18:1, 19:1 (RSV, quote cache).
+4. **Verified (English); Greek not verified.** The Smyrnaeans 8 translation is verbatim in CCC 896 (quote cache). The Greek transliteration and the remarks on the missing verb and *entolēn* were not checked.
+5. **Partly not verified.** Hopkins, *JECS* 6.2 (1998): 185–226 (bibliographic data right; passage not read). Stark's "about 6 million, about 10%" is confirmed only through secondary sources; "Table 1.1", "6.3 million" and "10.5 percent" not seen. Eusebius, *Life of Constantine* 3.7 (Persian bishop present) seen; the 3.8 "exceeded two hundred and fifty" not seen. Not checked: Haddan–Stubbs, Haverfield, the three British bishops at Arles 314, Sozomen, Rufinus, Athanasius, the dates 301/314/c. 326. Nothing found wrong; check against printed editions before print.
+6. **Verified.** *Redemptoris Missio* 31 (vatican.va): the Church was "sent by Christ to reveal and communicate the love of God to all people and nations," itself quoting *Ad Gentes* 10. The note says so. Style point for Patrick: the block quote credits John Paul II alone.
+7. **Verified.** *Caritas in Veritate* 3 (vatican.va): "Without truth, charity degenerates into sentimentality. Love becomes an empty shell, to be filled in an arbitrary way." The chapter paraphrases, without quote marks.
+8. **Fix proposed (note).** Date and title right (vatican.va, homily-pro-eligendo-pontifice_20050418). The homily says "dictatorship of relativism that does not recognize anything as definitive and whose ultimate goal consists solely of one's own ego and desires"; it does not say that whoever holds power defines love. The proposal quotes the homily in the note; the sentence stays as the author's reading.
