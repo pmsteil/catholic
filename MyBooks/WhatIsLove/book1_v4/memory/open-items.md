@@ -8,16 +8,6 @@
 
 ### Future Tasks
 
-### 179. Fix two pope-quote citations (Ch. 6, Ch. 8, Ch. 16, structure.md)
-
-*Opened 2026-11-12 (Ambrose task 16). Checked against the Vatican site. Book text not yet changed.*
-
-**Quote 1** “The sacred authority is participation in the authority of Christ…” is verbatim in Leo XIV's speech of 21 Nov 2025, but that speech was to the Roman Rota international course, not the Roman Curia. Fix the citation audience.
-
-**Quote 2** “Every person therefore is invited to ‘repent’ and to ‘believe’ in God's merciful love.” is not in that speech. It is *Redemptoris Missio* 13 (St. John Paul II), cached in `references/cache/magisterium/redemptoris-missio.json`. Fix the author and source.
-
-Also: the name is Leo XIV. “XVI” appears only in generated `_preprocessed` files. The “Roman Curia” note in structure.md and chapters/AGENTS.md needs the same fix.
-
 ### 178. Chapter cross-references — say what the chapter was about, not only its number (book-wide)
 
 *Opened 2026-10-09 at Patrick's request, during the Ch. 11 bishop-readiness pass (Ch. 11 done in Redline 9, entry 176).*
