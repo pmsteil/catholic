@@ -339,3 +339,10 @@ Research dates: searches ran on 29 to 31 October 2026. Every search used the web
 7. Mother Teresa stays as the Mercy saint. St. Damien (R13) is the reserve.
 8. The Martin family is the Covenant saint. The Ulma family (R9) is set aside.
 9. The Romanian orphanage paragraph is left out of Premise 2 (R19).
+
+## Kolbe family (Chapter 16, "Third Generation and Beyond"), checked 2026-12-03
+
+- Parents Julius Kolbe (weaver) and Maria Dąbrowska (midwife) belonged to the Franciscan Third Order. Source: ACI Prensa, "Los inicios" (https://www.aciprensa.com/recurso/3150/los-inicios).
+- Five sons; two died young, three survived. Source: Wikipedia, Maximilian Kolbe.
+- Julius most probably died as a legionnaire in 1914, near Olkusz; Maria died in 1946. Source: IPN exhibition booklet (https://ipn.gov.pl/download/2/49851/ExhibitionSaintMaximilianMariaKolbeENG.pdf).
+- NOT VERIFIED: that Maria spent her last years with the Felician Sisters in Kraków. No source found in English or Polish searches.
