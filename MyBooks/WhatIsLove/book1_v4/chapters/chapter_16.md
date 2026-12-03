@@ -22,30 +22,30 @@ Adults debate autonomy, equality, personal authenticity, and happiness. They cra
 
 This isn't about ideas—it's about children experiencing real suffering. These wounds compound across generations, creating cascading destruction that threatens civilization itself.
 
-If God is love, and as Christians we are called to love one another, then our love should pass a most important test: **Does it give children what they need to flourish?** The previous chapter examined these counterfeit loves through the diagnostic matrix. This chapter applies the ultimate test — what do they do to children? — regrouping the counterfeits by the kind of damage they inflict. It also adds five that strike children most directly through family structure and moral formation: cohabitation, no-fault divorce, divorce with children, hookup culture, and scientism. The answer is devastating: every counterfeit harms children because it lacks essential components of God's Perfect Love.
+If God is love, and as Christians we are called to love one another, then our love should pass a most important test: **Does it give children what they need to flourish?** The previous chapter examined these counterfeit loves through the diagnostic matrix. This chapter applies the ultimate test — what do they do to children? — regrouping the counterfeits by the kind of damage they inflict. It also adds five that strike children most directly through family structure and moral formation: cohabitation, no-fault divorce, divorce with children, hookup culture, and scientism. The answer is devastating: every counterfeit harms children because it lacks essential facets of God's Perfect Love.
 
 Jesus' words are uncompromising: causing little ones to stumble merits the harshest judgment. Their angels behold the Father's face. They are not collateral damage. They are the ones who suffer the most.
 
 ## What Children Need to Flourish
 
-It turns out, the seven facets of God's Perfect Love are exactly what the children need. Let's quickly examine why children need them.
+It turns out that the seven facets of God's Perfect Love are exactly what children need. Let's quickly examine why children need them.
 
 **1. Sacred:** Every child needs to know, deep down, that they are wanted and a gift from God—not because they're useful, not because they arrived at a convenient time, not because they turned out a certain way, but simply because they exist. That's what teaches a child, in turn, to love others without conditions—because they were loved that way first.
 
-**2. Covenant:** Ideally kids need to wake up in the same house, with the same two parents, for their whole childhood—a promise they can set their watch to. Watching a promise hold is what teaches a child how to keep their own promises later, instead of leaving when love gets hard.
+**2. Covenant:** Ideally, kids need to wake up in the same house, with the same two parents, for their whole childhood—a promise they can set their watch to. Watching a promise hold is what teaches a child how to keep their own promises later, instead of leaving when love gets hard.
 
 **3. Truth:** Kids need at least one place—home—where the truth about their bodies, their origins, and right and wrong doesn't shift depending on who's talking. We can't control what they hear everywhere else, but a home that never lies to them teaches them that love and honesty belong together—that the people who love you most are the ones who'll tell you the truth.
 
 **4. Justice:** Kids need a mother and a father who show up for them specifically—who know their teacher's name, notice when something's wrong, and would stand between them and anyone who tried to take advantage of them. Watching someone fight for you teaches you, eventually, how to fight for someone else.
 
-**5. Mercy:** Kids need to mess up—break a rule, lie, lose their temper—and find out the relationship survives it. Not that the rules don't matter, but that they weren't traded in or discarded for a better-behaved kid. A child who's been forgiven like that learns how to forgive; mercy received becomes mercy given.
+**5. Mercy:** Kids need to mess up—break a rule, lie, lose their temper—and find out the relationship survives it. Not that the rules don't matter, but that they themselves weren't traded in or discarded for a better-behaved kid. A child who's been forgiven like that learns how to forgive; mercy received becomes mercy given.
 
-**6. Sacrifice:** Kids need parents who miss the concert, skip the promotion, and sit up at 3 a.m.—sacrifices a child can actually see. A child who watches someone give up something real for them learns that love costs something, and grows up willing to pay it for someone else.
+**6. Sacrifice:** Kids need parents who give up the night out, skip the promotion, and sit up at 3 a.m.—sacrifices a child can actually see. A child who watches someone give up something real for them learns that love costs something, and grows up willing to bear that cost for someone else.
 
 **7. Life-Giving Communion:** Kids need more than just a mother and father—grandparents who tell the old stories, aunts and uncles who show up at birthdays, godparents who actually pray for them, a parish that knows their name. A child raised inside a wide circle learns that love isn't a private arrangement between two people; it's something you're formed inside of, and something you go on to build for others.
 
 <div class="callout" style="background-color: #073642; padding: 26px 34px; margin: 34px 0; border-radius: 14px; font-size: 18px; line-height: 1.45; color: #2aa198; border-top: 4px solid #2aa198; border-bottom: 4px solid #2aa198; box-shadow: 0 0 18px rgba(42, 161, 152, 0.12);">
-Children need ALL seven components working together. Remove any one, and children suffer. This is why counterfeit love always harms children—it's missing essential components.
+Children need ALL seven facets working together. Remove any one, and children suffer. This is why counterfeit love always harms children—it's missing essential facets.
 </div>
 
 ---
@@ -67,7 +67,7 @@ We can map exactly what's missing from each counterfeit—and see precisely how 
 
 These two counterfeits represent the ultimate harm to children: denying their very existence, or ending their capacity to ever bring the next generation into existence. Adults debate autonomy and identity while children suffer death or sterilization.
 
-Abortion eliminates 60+ million children in America alone<sup>1</sup>—entire bloodlines ended, families that will never exist, grandchildren never born. The child's right to life—the most fundamental justice—is denied completely. Adults avoid the cost of parenthood through the ultimate sacrifice: the child's life—child sacrifice, echoing the ancient horrors God condemned (Leviticus 18:21). This is the exact inversion of Christ's love: instead of the strong voluntarily sacrificing for the weak, the weak are involuntarily sacrificed for the convenience of the strong.
+Abortion has ended the lives of more than 60 million children in America alone<sup>1</sup>—entire bloodlines ended, families that will never exist, grandchildren never born. The child's right to life—the most fundamental justice—is denied completely. Adults avoid the cost of parenthood through the ultimate sacrifice: the child's life—child sacrifice, echoing the ancient horrors God condemned (Leviticus 18:21). This is the exact inversion of Christ's love: instead of the strong voluntarily sacrificing for the weak, the weak are involuntarily sacrificed for the convenience of the strong.
 
 Gender ideology sterilizes children before they can understand the permanent consequences, destroying their future as parents. Children are told their bodies are wrong, that biological reality is negotiable. They undergo irreversible medical interventions that eliminate their fertility. Adults celebrate "authenticity" while children lose the ability to create the next generation.
 
@@ -92,9 +92,9 @@ Four counterfeits systematically destroy the family structure children depend up
 
 Cohabitation refuses binding promises, leaving children vulnerable to abandonment. Children never know if their family will exist tomorrow. They learn that commitment is optional, promises are negotiable, and love doesn't require sacrifice.
 
-Divorce breaks the covenant children depend upon, forcing them to shuttle between homes with torn loyalties and lifelong wounds. "Mom's house" and "Dad's house" replace "home." Holidays often become hostile negotiations. Children feel responsible for the breakup, guilty for loving both parents, anxious about the future. The adults who promised "till death do us part" broke that promise, teaching children that no promise can be trusted.
+Divorce breaks the covenant children depend upon, forcing them to shuttle between homes with torn loyalties and lifelong wounds. "Mom's house" and "Dad's house" replace "home." Holidays often become hostile negotiations. Children often feel responsible for the breakup, guilty for loving both parents, anxious about the future. The adults who promised "till death do us part" broke that promise, teaching children that no promise can be trusted. This is not said of the parent who had to leave to keep the children safe; as Chapter 4 said, indissoluble has never meant that you must stay in the house.
 
-Same-sex "marriage" intentionally deprives children of either mother or father. Children are purchased through surrogacy or artificial insemination, separated from biological parents, denied the complementary love that only the union of man and woman provides. Society chants "love is love"—the self-crowning slogan Chapter 6 unmasked—while children pay the price — growing up without a mother, or without a father.
+Same-sex "marriage" intentionally deprives children of either mother or father. Children are purchased through surrogacy or artificial insemination, separated from biological parents, denied the complementary love that only the union of man and woman provides. Society chants "love is love"—the self-crowning slogan Chapter 6 unmasked—while children pay the price: growing up without a mother, or without a father.
 
 All four distort truth, violate justice, pervert mercy, and sacrifice children's security for adult "freedom."
 
@@ -113,13 +113,13 @@ All four distort truth, violate justice, pervert mercy, and sacrifice children's
 
 These counterfeits poison the source—damaging parents' ability to love their own children. Adults debate free speech and sexual autonomy while children suffer the consequences of parents' broken capacity for authentic intimacy.
 
-Pornography addicts people to fantasy, creating emotional absence, broken marriages, and modeling objectification that damages children's future relationships. The father addicted to pornography cannot be present to his family. His capacity for real intimacy is destroyed. When the addiction is discovered, marriages crumble. Children lose their father—not to death, but to pixels on a screen. They learn that persons are objects, that sex is entertainment, that love is self-gratification. And children themselves who encounter pornography—at ever younger ages—suffer deeper damage: their understanding of love and sexuality is corrupted before it has fully begun to form.
+Pornography addicts people to fantasy. It creates emotional absence, breaks marriages, and models an objectification that damages children's future relationships. The father addicted to pornography cannot be present to his family. His capacity for real intimacy is worn away. When the addiction is discovered, marriages crumble. Children lose their father—not to death, but to pixels on a screen. They learn that persons are objects, that sex is entertainment, that love is self-gratification. And children themselves who encounter pornography—at ever younger ages—suffer deeper damage: their understanding of love and sexuality is corrupted before it has fully begun to form.
 
-Hookup culture leaves children born into instability without committed fathers, raised by mothers damaged by repeated exploitation, inheriting a culture that has forgotten how to form lasting families. The child conceived in a hookup is often unwanted, sometimes aborted, occasionally born into a single-parent home where the mother struggles alone. The father is absent—never committed, never bound by covenant, never willing to sacrifice for his child. The child grows up without models of authentic love, without witnessing covenant fidelity, without learning how to form a stable family.
+Hookup culture leaves children born into instability without committed fathers, raised by mothers wounded by repeated exploitation, inheriting a culture that has forgotten how to form lasting families. The child conceived in a hookup is often unwanted, sometimes aborted, often born into a home where the mother carries the load alone. The father is too often absent—never committed, never bound by covenant, never willing to sacrifice for his child. The child grows up without models of authentic love, without witnessing covenant fidelity, without learning how to form a stable family.
 
 Both distort truth (treating persons as objects, pretending sex without commitment is harmless), violate justice (denying dignity and children's rights), pervert mercy (exploitation instead of healing), and leave children vulnerable to having their security sacrificed for pleasure.
 
-**Generational impact:** Addiction and brokenness passed down, children unable to form healthy families because they never witnessed authentic love. The cycle repeats, each generation more damaged than the last.
+**Generational impact:** Addiction and brokenness passed down, children unable to form healthy families because they never witnessed authentic love. The cycle repeats, until grace interrupts it.
 
 ### Counterfeit 4: Distort Children's Grasp of Truth
 
@@ -135,11 +135,11 @@ Both distort truth (treating persons as objects, pretending sex without commitme
 
 When teachers inform children "there is no objective truth," children lose the ability to call anything truly wrong. Bullying and murder become mere perspectives. Children are left morally paralyzed.
 
-Wokeism forces children to affirm what they know is false—told that a boy who identifies as a girl IS a girl, that to question this is 'violence'. They learn to claim victim status rather than develop virtue.
+Wokeism forces children to affirm what they know is false—told that a boy who identifies as a girl IS a girl, that to question this is "violence." They learn to claim victim status rather than develop virtue.
 
 Relativism's "my truth" leaves children without moral compass. "Your truth" says marriage is between man and woman. "My truth" says otherwise. Both can't be true, but relativism forbids choosing. Children cannot build their lives on any foundation. All three distort truth, violate justice, pervert mercy, and sacrifice children's grasp on reality for adult opinions on what is true.
 
-**Generational impact:** Society requires shared reality. Children inherit anxiety, confusion, and inability to build civilization on foundation of sand.
+**Generational impact:** Society requires shared reality. Children inherit anxiety, confusion, and the impossible task of building a civilization on sand.
 
 ### Counterfeit 5: Undermine Moral Formation
 
@@ -157,15 +157,15 @@ Scientism and atheism leave children with no purpose beyond biology. If humans a
 
 Marxism channels children's natural impulse to sacrifice for others toward violence and resentment. They're taught to see the world through division by class or economic status, to hate rather than forgive, to seek revenge rather than restoration. All three distort truth, corrupt justice, forsake mercy, and sacrifice children's hope of meaning for adult autonomy.
 
-**Generational impact:** Anxiety, nihilism, and despair — still fighting for incomplete, secular versions of truth, justice, and mercy without any way to explain why they matter. A generation adrift, unable to find meaning or purpose.
+**Generational impact:** Anxiety, nihilism, and despair — still fighting for incomplete, secular versions of truth, justice, and mercy without any way to explain why they matter. A generation adrift, struggling to find meaning or purpose.
 
 ---
 
 ## A Word of Hope
 
-Christ's own words to children were not warning but welcome: *"Let the children come to me, and do not hinder them; for to such belongs the kingdom of heaven"* (Matthew 19:14). If you were once a child no one brought to Him—hurt, dismissed, left to fend for yourself—that invitation was never withdrawn. He is still saying it: to the child you were, and to the person you are now.
+Christ's own words about children were not warning but welcome: *"Let the children come to me, and do not hinder them; for to such belongs the kingdom of heaven"* (Matthew 19:14). If you were once a child no one brought to Him—hurt, dismissed, left to fend for yourself—that invitation was never withdrawn. He is still saying it: to the child you were, and to the person you are now.
 
-Children from broken homes aren't doomed. God's grace can redeem any situation. Many saints came from terrible backgrounds. A faithful grandparent, a good priest, the sacraments, the Holy Spirit, or someone who was once that wounded child themselves and let Christ heal them—God has a thousand ways to reach a wounded child, and one of them may be you. The point is that we should never *deliberately* deprive children of what they need. When we fail—and we will—God's mercy remains. But we can't use His mercy as an excuse to embrace counterfeits.
+Children from broken homes aren't doomed. God's Perfect Love can redeem any situation. Many saints came from terrible backgrounds. A faithful grandparent, a good priest, the sacraments, the Holy Spirit, or someone who was once that wounded child themselves and let Christ heal them—God has a thousand ways to reach a wounded child, and one of them may be you. The point is that we should never *deliberately* deprive children of what they need. When we fail—and we will—God's mercy remains. But we can't use His mercy as an excuse to embrace counterfeits.
 
 ---
 
@@ -173,11 +173,11 @@ Children from broken homes aren't doomed. God's grace can redeem any situation. 
 
 There is only one form of love that gives children everything they need to flourish: God's Perfect Love. Here's why.
 
-**The Complete Package: All Seven Components Working Together**
+**The Complete Package: All Seven Facets Working Together**
 
 1. **Sacred - Children as Image-Bearers:** Every child has infinite dignity from conception. Not commodities, not burdens, not choices—persons made in God's image (Genesis 1:27; Psalm 139:13-16). Result: Children protected, welcomed, valued.
 
-2. **Covenant - Permanent, Binding Promises:** Marriage vows create security for children. "Until death" means children never fear abandonment (Malachi 2:15, Matthew 19:6). Result: Children grow in safety, can be vulnerable, trust relationships.
+2. **Covenant - Permanent, Binding Promises:** Marriage vows create security for children. "Until death" means children need never fear abandonment (Malachi 2:15, Matthew 19:6). Result: Children grow in safety, can be vulnerable, trust relationships.
 
 3. **Truth - Reality as Foundation:** Children taught to see the world as it actually is. Bodies, gender, biology, morality grounded in objective reality (John 8:31-32, Proverbs 22:6). Result: Children confident in navigating life, not confused or anxious.
 
@@ -216,7 +216,7 @@ Which child do you want for the next generation? The choice is ours. The consequ
 "I call heaven and earth to witness against you this day, that I have set before you life and death, blessing and curse; therefore choose life, that you and your descendants may live" (Deuteronomy 30:19).
 
 
-But where does this Perfect Love come from? How do we access it? The answer is not a philosophy or a program—it's a Person. In the next chapter, we turn to the source: Jesus Christ, who IS God's Perfect Love incarnate.
+But where does this Perfect Love come from? How do we receive it? The answer is not a philosophy or a program—it's a Person. In the next chapter, we turn to the source: Jesus Christ, who IS God's Perfect Love incarnate.
 
 ---
 
@@ -233,11 +233,11 @@ But where does this Perfect Love come from? How do we access it? The answer is n
 - **CCC 2221-2231:** Duties of parents and children—family as domestic church
 - **CCC 2366-2379:** Fecundity of marriage and gift of children
 - **CCC 1652-1658:** The domestic church and family life
-- **CCC 2258:** Human life sacred from conception
+- **CCC 2258, 2270:** Human life sacred from the moment of conception
 - **CCC 1783-1785:** Formation of conscience in children
 
 ### Christian Thinkers
-- **Pope John Paul II:** *Familiaris Consortio*—The role of the Christian family
+- **Pope St. John Paul II:** *Familiaris Consortio*—The role of the Christian family
 - **Pope Benedict XVI:** *Deus Caritas Est*—God's love and human love
 - **St. John Chrysostom:** *On Marriage and Family Life*—Patristic wisdom on raising children
 - **G.K. Chesterton:** *What's Wrong with the World*—Defense of family and children
