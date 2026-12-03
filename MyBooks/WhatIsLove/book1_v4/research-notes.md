@@ -438,3 +438,15 @@ Each note in `chapters/*.md` was checked for source, page or section, wording, f
 ## FN-16. Chapter 16 (1 note)
 
 1. **Fix proposed.** Same evidence as Ch. 15 note 1. R3 said line 70 had no footnote; it now has one. The proposal says "an estimated 60 million" (R3 decision) and names the NRLC report.
+
+## FN-open. Still to check (second pass)
+
+1. Intro note 1: ¶2553 end date (31 Dec 2023) from umc.org; the 523–161 vote from umnews.org.
+2. Intro note 2: "140 cities in 20 states" (Verisk PCS or Axios, June 2020).
+3. Intro note 4: the Internet Archive capture of 8 April 2020.
+4. Ch. 1 note 2: Census Table C3 (2023). Ch. 1 note 4: 1,038,100 versus 1,048,700 in Guttmacher's 2024 report. Ch. 1 note 7: Smith publisher and year. Ch. 1 note 1: the federal lawsuits.
+5. Ch. 6 note 5: Hopkins passage, Stark Table 1.1, Eusebius *Life of Constantine* 3.8, the Arles bishops.
+6. Ch. 7 note 1: Bernard "5.15" and the Latin, in a printed edition.
+7. Ch. 8 note 4: the Barron words at 17:59 (find the YouTube upload; `bin/youtube transcript`).
+8. Ch. 9 note 8: "died praying"; the date of the Martyrology entry. Ch. 9 note 11: Philippians 2:3 RSV.
+9. Ch. 10 note 3: Ignatius in the *Nobis quoque* (Missal text).
