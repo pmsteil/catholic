@@ -58,7 +58,7 @@ Guidelines for writing new content and for double-checking important concepts. T
 - **Do not dramatize.** Prefer a plain statement to a flourish.
 - **Be humble when offering a test or proof.** Write "one way to test this is…", not an assertion.
 - **Do not end sections with a formula** such as "if you have read this far". Vary the closing refrain.
-- **Do not re-argue covered ground.** Assume the reader already accepts that faith alone is dead. Make no polemic against "faith alone"; make only the positive case that faith works through love.
+- **Do not re-argue covered ground.** Assume the reader already accepts that faith alone is dead. Make no polemic against "faith alone"; make only the positive case that faith works through love. *Exception (Patrick, 2026-12-03):* Chapter 15's counterfeit section "Faith Alone" is the one place the book does argue against faith alone, charitably but with force: the groundwork is laid, and making faith (not God's Perfect Love) the highest ideal is, in Patrick's view, the root of Protestant confusion.
 
 **Concepts to get right**
 
