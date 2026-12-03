@@ -39,6 +39,7 @@ Research dates: searches ran on 29 to 31 October 2026. Every search used the web
 | R18 | China's one-child policy | Proposed: Ch. 12 Covenant | One figure only |
 | R19 | Romanian orphanages | Left out of Ch. 12 Premise 2 | Wording open |
 | R20 | Gender procedures on children (decision record) | [Ch. 1](chapters/chapter_01.md), [Ch. 15](chapters/chapter_15.md), [Ch. 16](chapters/chapter_16.md), [Introduction](chapters/3_introduction.md) | Decision |
+| FN | Footnote check of every chapter note (Ambrose T2277) | All chapters with notes; see the section at the end | In progress |
 
 ---
 
@@ -346,3 +347,16 @@ Research dates: searches ran on 29 to 31 October 2026. Every search used the web
 - Five sons; two died young, three survived. Source: Wikipedia, Maximilian Kolbe.
 - Julius most probably died as a legionnaire in 1914, near Olkusz; Maria died in 1946. Source: IPN exhibition booklet (https://ipn.gov.pl/download/2/49851/ExhibitionSaintMaximilianMariaKolbeENG.pdf).
 - NOT VERIFIED: that Maria spent her last years with the Felician Sisters in Kraków. No source found in English or Polish searches.
+
+---
+
+# FN. Footnote check (Ambrose T2277), 2026-12-03
+
+Each note in `chapters/*.md` was checked for source, page or section, wording, figures and date. Verdicts: **verified**, **fix proposed** (the fix waits on the doc review page, T2277), **not verified** (the reason is given). Web pages were read with the web search and fetch tools; Scripture and Catechism quotes were checked with the quote cache. Chapters 3, 11, 12, 13, 14 and 17, the front matter, the part pages and the epilogue have no notes.
+
+## FN-Intro. Introduction (4 notes)
+
+1. **Fix proposed.** The 2019 votes (Traditional Plan 438–384; One Church Plan defeated 449–374) are right (umc.org, "2019 General Conference passes Traditional Plan"; NPR, 26 Feb 2019). The 692–51 vote of 1 May 2024 lifted the clergy ban only (consent calendar; Christianity Today, NBC News). The phrase "incompatible with Christian teaching" went out with the revised Social Principles on 2 May 2024, 523–161 (AP). The note and the sentence at line 28 joined the two votes; both fixes are on the review page. More than 7,600 disaffiliations, about 26% of congregations and 24% of members: umc.org "Ask the UMC, Part 5" (seen in search results only; umc.org blocks automated reading). Not verified from a source: the ¶2553 end date of 31 December 2023.
+2. **Partly verified.** Verisk PCS: insured civil-unrest losses in 2020 above $2 billion, a record above the 1992 Los Angeles riots (about $775 million then) (verisk.com blog "A Record Year for Civil Unrest in the United States", seen in search results; Triple-I). **Not verified:** "140 cities in 20 states" (press reports say "140 cities"; no source for "20 states" found).
+3. **Verified (source).** NPR Code Switch, "One Author's Controversial View: 'In Defense Of Looting'", 27 Aug 2020; Osterweil, *In Defense of Looting* (Bold Type Books, 2020). The NPR page did not load, so her exact words were not seen.
+4. **Wording verified, date not verified.** FEE, Fox News and the Washington Examiner quote "disrupt the Western-prescribed nuclear family structure requirement" from the "What We Believe" page (removed September 2020). The Internet Archive capture of 8 April 2020 could not be opened by the tools. Open web.archive.org/web/20200408*/blacklivesmatter.com/what-we-believe by hand to confirm.
