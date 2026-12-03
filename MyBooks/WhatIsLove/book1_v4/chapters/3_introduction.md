@@ -49,7 +49,7 @@ First, as St. John tells us:
 
 **God is Love.** This is not just what God does—it's who God is. This truth has been the foundation of my 37-year journey to understand what love truly means.
 
-And Second, when Jesus was asked which was the greatest commandment, He replied:
+And second, when Jesus was asked which was the greatest commandment, He replied:
 
 <div class="blockquote">
 "And he said to him, 'You shall love the Lord your God with all your heart, and with all your soul, and with all your mind. This is the great and first commandment. And a second is like it, You shall love your neighbor as yourself.'"
@@ -65,7 +65,7 @@ If love is merely a feeling, how can Jesus command it? If love means tolerating 
 
 Which raises our question once again: **What is Love?**
 
-And then in verse 40 he says:
+And then in verse 40 He says:
 
 <div class="blockquote">
 "On these two commandments depend all the law and the prophets."
@@ -79,11 +79,11 @@ And so I knew I had to go even deeper than I ever had before.
 
 I also discovered that God is truth and justice and mercy.
 
-As I rediscovered the Catholic Church of my youth, I found something extraordinary: Jesus had built a Church that he promised would be guided by the Spirit of truth, who "will guide you into all the truth" (John 16:13). And Paul tells us that the Church is "the pillar and bulwark of the truth" (1 Timothy 3:15).
+As I rediscovered the Catholic Church of my youth, I found something extraordinary: Jesus had built a Church that He promised would be guided by the Spirit of truth, who "will guide you into all the truth" (John 16:13). And Paul tells us that the Church is "the pillar and bulwark of the truth" (1 Timothy 3:15).
 
 And so now, as I have been studying the historic Christian Church that traces its teaching all the way back to Jesus—a Church that has spent 2,000 years faithfully developing and clarifying its understanding of God's love through the guidance of the Holy Spirit—it has become clear to me how we can truly know how Jesus loved. With this clarity, I just had to write this book.
 
-**So, this book is for the children.**
+**This book, then, is for the children.**
 
 It is for the teenagers I worked with who will spend their adult lives navigating divorce and custody battles instead of building stable families.
 
@@ -99,13 +99,13 @@ But here's the thing: **You can't give what you don't have.** If we want to teac
 
 But to give them these tools, we first need to understand what authentic love actually is—not in vague, sentimental terms, but with precision and clarity. The definition of "God's Perfect Love" I'm about to share is the one that finally made it all hold together for me. When I read Scripture through this lens, everything suddenly comes into focus—what the Bible teaches, what Jesus did on the Cross, what the Church proclaims, what the saints lived. This definition shows how Jesus' invitation to love God and neighbor truly is the fulfillment of the law and the prophets, and it helps resolve much of the confusion that separates Christians in their interpretation of Scripture.
 
-Here is the insight I believe we have largely lost sight of: **If we don't understand what love truly is, we cannot understand what salvation truly is.** The two are inseparable. When Jesus says "For God so loved the world that he gave his only Son, that whoever believes in him should not perish but have eternal life" (John 3:16), He's not just describing God's emotional disposition toward us—He's revealing the very nature of salvation itself. Salvation IS God's perfect love breaking into our broken world, transforming us from the inside out, liberating us from sin's slavery, and drawing us into eternal communion with Him.
+Here is the insight I believe we have largely lost sight of: **If we don't understand what love truly is, we cannot understand what salvation truly is.** The two are inseparable. When Jesus says "For God so loved the world that he gave his only Son, that whoever believes in him should not perish but have eternal life" (John 3:16), He's not just describing God's emotional disposition toward us—He's revealing the very nature of salvation itself. Salvation IS God's Perfect Love breaking into our broken world, transforming us from the inside out, liberating us from sin's slavery, and drawing us into eternal communion with Him.
 
 But what happens when we misunderstand love? We inevitably misunderstand salvation. And tragically, much of modern Christianity has drifted in this direction—treating salvation as a moment rather than a journey, a transaction rather than a relationship. When love is reduced to sentiment, salvation gets reduced too—stripped of its transformative power, its demands, and its glory.
 
-How did we lose sight of the transformation salvation is meant to be? By separating what God has joined together. We'll address this more fully later in the book, but for now it's enough to say: when we reduce salvation to incomplete formulas, we create a salvation that costs nothing and changes nothing. **We end up with a Christianity that can coexist quite comfortably with relativism**—with selfishness, with injustice, with broken families, with lives unchanged by grace—because we've lost sight of what we're actually being saved *for*: to love according to God's framework - not ours.
+How did we lose sight of the transformation salvation is meant to be? By separating what God has joined together. We'll address this more fully later in the book, but for now it's enough to say: when we reduce salvation to incomplete formulas, we create a salvation that costs nothing and changes nothing. **We end up with a Christianity that can coexist quite comfortably with relativism**—with selfishness, with injustice, with broken families, with lives unchanged by grace—because we've lost sight of what we're actually being saved *for*: to love according to God's framework—not ours.
 
-Think about the biggest questions we wrestle with as Christians today: What is salvation? What is sin? What is grace? What is the purpose of the sacraments? What does it mean to be holy? How do we fight evil? What is justice? What is mercy? How should we live? Understanding God's Perfect Love provides the framework that answers all of these questions. It's not just one theological concept among many; for me it has been the thread that ties the rest together. When we understand what God's perfect love truly is, suddenly the entire Christian life comes into focus. We see that salvation is not escape from the world but transformation within it. We see that grace is not a legal fiction but real power to love authentically. We see that the sacraments are not empty rituals but encounters with divine love that change us. We see that holiness is not impossible perfection but growing capacity to participate in God's own life of self-giving love.
+Think about the biggest questions we wrestle with as Christians today: What is salvation? What is sin? What is grace? What is the purpose of the sacraments? What does it mean to be holy? How do we fight evil? What is justice? What is mercy? How should we live? Understanding God's Perfect Love provides the framework that answers all of these questions. It's not just one theological concept among many; for me it has been the thread that ties the rest together. When we understand what God's Perfect Love truly is, suddenly the entire Christian life comes into focus. We see that salvation is not escape from the world but transformation within it. We see that grace is not a legal fiction but real power to love authentically. We see that the sacraments are not empty rituals but encounters with divine love that change us. We see that holiness is not impossible perfection but growing capacity to participate in God's own life of self-giving love.
 
 **This is why this book matters.** Not just for your own spiritual growth—though that's important—but for the children who are counting on us to get this right. The children in your family, your parish, your community and society. The children who will inherit the world we leave behind.
 
@@ -113,7 +113,7 @@ They deserve adults who can answer the question "What is love?" with clarity, co
 
 **The next generation is depending on us.** Let's not fail them.
 
-It sounds so simple, doesn't it? Yet, getting this wrong has devastating consequences for individuals, families, and entire societies as we can see in our society. Getting it right changes the trajectory of our lives—and our children's lives. God's Perfect Love is the key that unlocks the meaning of our existence and the path to true service, true freedom, true justice - true salvation.
+It sounds so simple, doesn't it? Yet, getting this wrong has devastating consequences for individuals, families, and entire societies, as we can see all around us. Getting it right changes the trajectory of our lives—and our children's lives. God's Perfect Love is the key that unlocks the meaning of our existence and the path to true service, true freedom, true justice—true salvation.
 
 ## *God’s Perfect Love*
 
@@ -126,7 +126,7 @@ Here is the definition I have come to believe is the heart of God's love and our
 That's a mouthful, I know! It's dense, and each word carries significant weight and meaning. We'll unpack every piece of that definition—sacred, sacrifice, covenant, truth, justice, mercy, communion—throughout this book.
 
 <div class="callout" style="background-color: #073642; padding: 26px 34px; margin: 34px 0; border-radius: 14px; font-size: 18px; line-height: 1.45; color: #2aa198; border-top: 4px solid #2aa198; border-bottom: 4px solid #2aa198; box-shadow: 0 0 18px rgba(42, 161, 152, 0.12);">
-While we embark on this journey to explore what it means that "God is Love," we must always do so with profound humility. As the Catechism reminds us (CCC 271), God's very mystery infinitely surpasses our limited human understanding. This book focuses specifically on the deep Catholic wisdom of God's love *as He has revealed it* and how we, His children, are called to participate in that divine life. I am not presuming to fully define the infinite God Himself. Nor am I presuming to teach the Church anything she does not already know. Since this formulation first came to me I have sat with it for years, reading Scripture, going to Mass, listening to Christians argue these questions out, and reasoning through it as carefully as I know how. It has illuminated my understanding of Scripture to heights I did not expect. But there is no secret knowledge here and nothing newly revealed. What it has given me is a more cohesive syntax to describe what Jesus, his Apostles and His Church has been teaching all along, and I submit it to her judgment, knowing I may not have it in its fullness and may be wrong in ways I cannot yet see. I have thought and taught and prayed my whole life for Jesus to give me His words. I sincerely pray I have done His love true "justice".
+While we embark on this journey to explore what it means that "God is Love," we must always do so with profound humility. As the Catechism reminds us (CCC 271), God's very mystery infinitely surpasses our limited human understanding. This book focuses specifically on the deep Catholic wisdom of God's love *as He has revealed it* and how we, His children, are called to participate in that divine life. I am not presuming to fully define the infinite God Himself. Nor am I presuming to teach the Church anything she does not already know. Since this formulation first came to me I have sat with it for years, reading Scripture, going to Mass, listening to Christians argue these questions out, and reasoning through it as carefully as I know how. It has illuminated my understanding of Scripture to heights I did not expect. But there is no secret knowledge here and nothing newly revealed. What it has given me is a more cohesive syntax to describe what Jesus, His Apostles and His Church have been teaching all along, and I submit it to her judgment, knowing I may not have it in its fullness and may be wrong in ways I cannot yet see. I have thought and taught and prayed my whole life for Jesus to give me His words. I sincerely pray I have done His love true "justice".
 </div>
 
 ## The Journey Ahead
