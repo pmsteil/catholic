@@ -87,7 +87,7 @@ The counterfeits we'll examine fall into three categories: **ideological** (worl
 
 **What's Missing:** At its root, Marxism has no doctrine of the individual person's dignity. Once the individual is reduced to a class position, everything else follows: truth, justice, mercy and sacrifice all get redefined around the collective's needs instead of the person. Sin becomes something classes commit, not hearts—so there is no individual guilt to confess and no individual to forgive, only "class enemies" to defeat. Sacrifice stops being a person's free gift and becomes the involuntary cost paid by individuals for the collective's good. Even Marxism's instinct toward communion is real but inverted: it starts from the collective instead of the individual heart, where communion actually has to be built, one act of repentance and forgiveness at a time. It appeals to envy and self-righteousness rather than building authentic solidarity. And because it is not built on the truth of human nature, it cannot solve the very problems it identifies. Greed and oppression are real sins—but no system abolishes a sin. They are overcome only by conversion, one heart at a time, freely submitting itself to the laws of God's love.
 
-**Why It Fails:** Tens of millions dead in the 20th century under Marxist regimes. Marxism creates resentment, not solidarity; violence, not peace; totalitarianism, not justice.
+**Why It Fails:** At least tens of millions dead in the 20th century under Marxist regimes.<sup>2</sup> Marxism creates resentment, not solidarity; violence, not peace; totalitarianism, not justice.
 
 **How Good Overcomes Evil:** God's Perfect Love establishes true justice through solidarity that recognizes every person's sacred dignity. It calls us to sacrificial love for all, including enemies, and builds communion through covenant rather than coercion—which is the only thing that actually answers the oppression Marxism rightly sees.
 
@@ -390,16 +390,14 @@ Twelve counterfeits. Twelve failures of this test. Only God's Perfect Love passe
 - **CCC 2331-2400:** Chastity and sexuality—God's design for human love
 - **CCC 1730-1748:** Freedom and responsibility—authentic human freedom
 
-### Christian Thinkers
-- **Pope St. John Paul II:** *Veritatis Splendor*—The splendor of truth in moral theology
-- **Pope Benedict XVI:** *Deus Caritas Est*—God is love, authentic vs. counterfeit
-- **Peter Kreeft:** *Making Sense Out of Suffering*—The problem of evil and love's answer
-- **J. Budziszewski** (a convert to the Catholic Church, professor at the University of Texas at Austin): *What We Can't Not Know*—Natural law and moral knowledge: why every person already knows the basic moral truths written on the heart, and how we talk ourselves out of them
+### Christian Thinkers **Pope St. John Paul II:** *Veritatis Splendor*—The splendor of truth in moral theology **Pope Benedict XVI:** *Deus Caritas Est*—God is love, authentic vs. counterfeit **Peter Kreeft:** *Making Sense Out of Suffering*—The problem of evil and love's answer **J. Budziszewski** (a convert to the Catholic Church, professor at the University of Texas at Austin): *What We Can't Not Know*—Natural law and moral knowledge: why every person already knows the basic moral truths written on the heart, and how we talk ourselves out of them
 
 ### Notes
 
 \footnotesize
 
 1. Cumulative U.S. abortions since *Roe v. Wade* (1973). No agency publishes an official cumulative total. The National Right to Life Committee estimates about 63 million, built from CDC and Guttmacher Institute annual counts. For current annual figures, see Chapter 1, note 4.
+
+2. Stéphane Courtois et al., *The Black Book of Communism: Crimes, Terror, Repression* (Harvard University Press, 1999; French edition 1997), estimates close to 100 million deaths under Communist regimes in the 20th century. Historians argue about the exact figure; none puts it below tens of millions.
 
 \normalsize
