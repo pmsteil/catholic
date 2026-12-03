@@ -39,7 +39,7 @@ Research dates: searches ran on 29 to 31 October 2026. Every search used the web
 | R18 | China's one-child policy | Proposed: Ch. 12 Covenant | One figure only |
 | R19 | Romanian orphanages | Left out of Ch. 12 Premise 2 | Wording open |
 | R20 | Gender procedures on children (decision record) | [Ch. 1](chapters/chapter_01.md), [Ch. 15](chapters/chapter_15.md), [Ch. 16](chapters/chapter_16.md), [Introduction](chapters/3_introduction.md) | Decision |
-| FN | Footnote check of every chapter note (Ambrose T2277) | All chapters with notes; see the section at the end | In progress |
+| FN | Footnote check of every chapter note (Ambrose T2277) | All chapters with notes; see the section at the end | First pass done 2026-12-03; open items listed |
 
 ---
 
@@ -423,3 +423,18 @@ Each note in `chapters/*.md` was checked for source, page or section, wording, f
 9. **Verified.** Tertullian, *Apology* 50 (newadvent.org/fathers/0301.htm), verbatim; c. 197.
 10. **Verified.** *Gaudium et Spes* 24 (vatican.va): "the only creature on earth which God willed for itself."
 11. **Verified, style points.** GS 24 "cannot fully find himself except through a sincere gift of himself" (verbatim; mid-sentence in the source, so lower-case "man"). CCC 1601 calls marriage a covenant but does not use the word "contract"; "(marriage as covenant, not contract)" is the author's gloss. Philippians 2:3 RSV not checked.
+
+## FN-10. Chapter 10 (3 notes)
+
+1. **Verified.** Ignatius, *Ephesians* 20 (newadvent.org/fathers/0104.htm): "the medicine of immortality, and the antidote to prevent us from dying" verbatim. "Around 107" is the traditional date, not checked.
+2. **Verified.** Polycarp, *Philippians* 9 ("the blessed Ignatius, and Zosimus, and Rufus") and 13 (he sends the letters of Ignatius he has). "Gathered" is a fair inference from ch. 13.
+3. **Verified, one gap.** Paul VI, *Missale Romanum* (3 April 1969, vatican.va): the Canon "took on an unchangeable form during the fourth and fifth centuries." Not verified from a source in this run: that the Canon names Ignatius (in the *Nobis quoque*) and that it is the oldest Eucharistic Prayer of the Roman Rite (both well known, but the note does not source them).
+
+## FN-15. Chapter 15 (2 notes)
+
+1. **Fix proposed.** NRLC estimate 63,459,781 (*The State of Abortion in the United States*, January 2022; search results; PolitiFact, 4 May 2022). The note no longer credits Guttmacher and now points to Ch. 1 note 4, so the R3 errors are fixed. The text still said "Over 60 million"; the proposal carries out the R3 decision ("an estimated 60 million") and names the report in the note. Not opened: the NRLC page itself (method, end year).
+2. **Fix proposed.** Black Book (Harvard University Press, 1999; French 1997; trans. Murphy and Kramer) right. The "close to 100 million" figure is Courtois's introduction ("The Crimes of Communism"); co-authors Werth and Margolin publicly disputed it. The proposal credits Courtois alone. Page number not checked.
+
+## FN-16. Chapter 16 (1 note)
+
+1. **Fix proposed.** Same evidence as Ch. 15 note 1. R3 said line 70 had no footnote; it now has one. The proposal says "an estimated 60 million" (R3 decision) and names the NRLC report.
