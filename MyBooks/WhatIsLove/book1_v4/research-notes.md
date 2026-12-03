@@ -450,3 +450,37 @@ Each note in `chapters/*.md` was checked for source, page or section, wording, f
 7. Ch. 8 note 4: the Barron words at 17:59 (find the YouTube upload; `bin/youtube transcript`).
 8. Ch. 9 note 8: "died praying"; the date of the Martyrology entry. Ch. 9 note 11: Philippians 2:3 RSV.
 9. Ch. 10 note 3: Ignatius in the *Nobis quoque* (Missal text).
+
+# QC. Quote check, Introduction and Chapters 1-12 (Ambrose T2288), 2026-12-03
+
+Tool: `python3 agents/ocia/skills/catholic-quote-cache/scripts/quote_cache.py scan --tr RSVCE,RSV FILES` (Ambrose repo). It finds every `"quote" (Ref)` pair, checks Scripture in both RSVCE and RSV, and the CCC by paragraph, from the shared quote cache. Words only; case and punctuation do not count.
+
+Result of the first pass: 391 quotes with an adjacent citation, 377 pass, 4 differ between RSVCE and RSV, 10 fail. Fixes are on the doc review page (reasons start with "T2288").
+
+## QC-fix. Fixes proposed
+
+1. Ch. 1, CCC 311 (Augustine): "emerge even from evil" → "emerge from evil itself".
+2. Ch. 5, CCC 2266: "has a medicinal scope" and "when his punishment is voluntarily accepted by the offender, it takes on the value of expiation" are not in CCC 2266 → "has a medicinal purpose", "when it is willingly accepted by the guilty party, it assumes the value of expiation".
+3. Ch. 6, Psalm 31:5: the RSV reads "faithful God", not "God of truth" → "*El emet*, literally "God of truth," which the RSV renders "faithful God"".
+4. Ch. 6, CCC 2476: "every kind of act contrary to justice and truth" is not in CCC 2464-2499 (made up) → CCC 2464 "forbids misrepresenting the truth in our relations with others".
+5. Ch. 6, John 14:6: "I am the truth" is not a run of words in the verse → full clause "I am the way, and the truth, and the life".
+6. Ch. 6, CCC 173: "[this preaching and faith]" dropped with no ellipsis → "guards . . . with care".
+7. Ch. 7, Amos 5:24: RSV "everflowing", book "ever-flowing".
+8. Ch. 7, CCC 2113: "honours" → "honors" (source spelling).
+9. Ch. 11, CCC 108: "but incarnate and living" dropped "the Word which is" → restored.
+
+## QC-ok. Checked and left as is
+
+1. Ch. 12, CCC 33: "signs of [the] spiritual soul" - the bracket stands for "his"; correct editorial form.
+2. Ch. 9, Luke 23:42: RSV "come into your kingdom" - Patrick's own RSV-CE confirmed earlier (skill note).
+3. Ch. 7, Romans 13:1, 7 and Ch. 9, CCC 1364, 1382: pass once both places are read together.
+
+## QC-ask. Translation differences for Patrick (read in his own RSV-CE)
+
+1. Ch. 4, Matthew 19:6: book and RSV "no longer two but one flesh"; BibleGateway RSVCE "no longer two but one".
+2. Ch. 6, Acts 20:28: book and RSV "made you overseers, to care for the church of God which he obtained with the blood of his own Son"; RSVCE "made you guardians, to feed the church of the Lord which he obtained with his own blood".
+3. Ch. 10, Revelation 21:3: book and RSVCE "a great voice"; RSV "a loud voice" (already pending in the skill notes).
+
+## QC-open. Second pass still to do
+
+The scan checks only a quote followed directly by its citation. About 150 quoted passages in these chapters sit in a line with a citation but not next to it (for example Ch. 6 lines 81, 141; Ch. 9 lines 149, 173, 191, 195, 207, 408, 448; Ch. 10 lines 371-380; Ch. 12 lines 295, 334-335, 360). Many are not Scripture or CCC (Missal, Fathers, Patrick's own words), but each needs a look.
