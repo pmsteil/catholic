@@ -126,7 +126,7 @@ Jesus commands us: **"You, therefore, must be perfect, as your heavenly Father i
 
 **Jesus would not command us to do something impossible.** If we were trapped in perpetual mortal sin with no ability to choose good, Jesus' command would be cruel mockery. But He commands us to love because **we can love**—we have the freedom, by His grace, to choose good over evil.
 
-St. Paul reinforces this: **"Do not be overcome by evil, but overcome evil with good"** (Romans 12:21). Paul wouldn't tell us to "overcome evil" if we were powerless to do so. We have real agency, real freedom, and real grace working through us to choose good and overcome sin.
+St. Paul reinforces this: **"Do not be overcome by evil, but overcome evil with good"** (Romans 12:21). Paul wouldn't tell us to "overcome evil" if we were powerless to do so. We have real agency, real freedom, and real grace at work in us to choose good and overcome sin.
 
 God's perfect love integrates truth, justice, mercy and sacrifice even here: in truth, He tells us clearly what is right and wrong; in justice, He allows us the freedom to choose rather than forcing us to be good; in mercy, when we choose sin, He offers forgiveness through Christ's sacrifice on the Cross and in the Sacrament of Reconciliation; and in sacrifice, He bore the cost of our sin Himself so that we could be restored.
 
