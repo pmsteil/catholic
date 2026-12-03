@@ -106,16 +106,6 @@ The task, in his words: we say truth, justice, mercy and sacrifice are bound in 
 
 **Method:** read, don't sweep. Inventory every use of both words across the manuscript first; sort them against the chapter text, not from a search result (see the entry 37 warning); then propose. Recent Ch. 5 context: sacrifice is what the *for another* costs (lines 71–73), and “a gift with strings attached calls itself sacrifice” (line 23) — both bear directly on this distinction.
 
-### 43. Carry-forwards from Ch. 5, for Ch. 6 and Ch. 9
-
-*Opened 2026-09-19. Flagged during the Ch. 5 pass and deliberately not touched.*
-
-✅ *Done 2026-09-19 — see entry 46.* **`chapter_06.md:279` had the John 8 misreading Ch. 5 just moved away from:** “The Pharisees were factually correct about the adulteress, and they were about to kill her with that correctness (cf. John 8:3-11).” It frames the Pharisees as “truth without mercy,” contradicts `chapter_09.md:217`, and is the argumentative door Patrick closed in Ch. 5. See entry 42.
-
-**`chapter_09.md:43` inherits the Aquinas overreach fixed in Ch. 5:** “sacrifice is what makes it *for another* — willed at cost to me.” *Alicui* carries no notion of cost; Ch. 5 lines 71–73 now say so. One sentence to align.
-
-**`chapter_11.md:103`** says “The father on the road *proved* it can be done” — the proves/shows question settled in Ch. 2. Note only.
-
 ### 39. Ch. 10 — creation as an act of love, not power (CCC 1)
 
 *Opened 2026-09-18, out of the Ch. 3 life-giving work. Patrick's argument, in his words: God “created” the existence we find ourselves in, and he sees this as an act of His love rather than just raw power.*

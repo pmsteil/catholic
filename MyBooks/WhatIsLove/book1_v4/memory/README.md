@@ -15,5 +15,5 @@ Edit `memory.html`, then run `bin/split-memory.py`.
 | [chapters/ch09.md](chapters/ch09.md) | 4 KB | Decisions for this chapter. Read before you edit the chapter. |
 | [chapters/ch10.md](chapters/ch10.md) | 2 KB | Decisions for this chapter. Read before you edit the chapter. |
 | [chapters/ch13-14.md](chapters/ch13-14.md) | 7 KB | Decisions for this chapter. Read before you edit the chapter. |
-| [open-items.md](open-items.md) | 30 KB | Open work items (In Progress and Future Tasks). Read before choosing the next task. |
+| [open-items.md](open-items.md) | 29 KB | Open work items (In Progress and Future Tasks). Read before choosing the next task. |
 | [completed-log.md](completed-log.md) | 306 KB | Log of completed work and its reasons. Large. Do not read in full: search it with grep. |
