@@ -17,8 +17,9 @@ name) and fails (exit 1) on:
                  word (for example "that binds", "sacrificial", "life giving",
                  "mercy, and sacrifice", a missing or extra word).
   2. HEAD      - the full statement with a wrong lead, for example
-                 "God's perfect love is: the sacred gift ..." (the lead must
-                 be "God's Perfect Love is").
+                 "God's perfect love is the sacred gift ..." (the lead must
+                 be "God's Perfect Love is", capitals as shown; a colon after
+                 "is" is allowed when the sentence leads into the definition).
   3. OXFORD    - the four-pillar list with an Oxford comma anywhere:
                  "truth, justice, mercy, and sacrifice".
 
@@ -152,7 +153,7 @@ def check_text(path: Path, source: str) -> list[Finding]:
                 found.append(Finding("VARIANT", path, line,
                                      "capital letters differ: " + snippet(text, m.start())))
             elif HEAD_LEAD_RE.search(before):
-                if before.endswith(HEAD + " "):
+                if before.endswith(HEAD + " ") or before.endswith(HEAD + ": "):
                     found.append(Finding("OK", path, line, snippet(text, m.start() - len(HEAD) - 1)))
                 else:
                     lead = before[-40:].strip()
@@ -222,6 +223,11 @@ def selftest() -> int:
          "mercy and sacrificial love into life giving communion.", ["VARIANT"]),
         ("what God's perfect love is: the sacred gift of covenant which binds truth, "
          "justice, mercy and sacrifice into life-giving communion.", ["HEAD"]),
+        ("what God's Perfect Love is: the sacred gift of covenant which binds truth, "
+         "justice, mercy and sacrifice into life-giving communion.", ["OK"]),
+        ("God's perfect love is the sacred gift of covenant which binds truth, "
+         "justice, mercy and sacrifice into life-giving communion.", ["HEAD"]),
+        ("every sin refuses truth, justice, mercy, *and* sacrifice all at once", ["OXFORD"]),
         ("Love binds together all the elements of authentic relationship.", []),
         ("Both deny truth, violate justice, pervert mercy, and sacrifice children.", []),
         ("# Gift of Covenant: Love's Willing Submission", []),
