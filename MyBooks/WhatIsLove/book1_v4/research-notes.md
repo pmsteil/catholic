@@ -481,6 +481,11 @@ Result of the first pass: 391 quotes with an adjacent citation, 377 pass, 4 diff
 2. Ch. 6, Acts 20:28: book and RSV "made you overseers, to care for the church of God which he obtained with the blood of his own Son"; RSVCE "made you guardians, to feed the church of the Lord which he obtained with his own blood".
 3. Ch. 10, Revelation 21:3: book and RSVCE "a great voice"; RSV "a loud voice" (already pending in the skill notes).
 
-## QC-open. Second pass still to do
+## QC-pass2. Second pass (same day): quotes not next to their citation
 
-The scan checks only a quote followed directly by its citation. About 150 quoted passages in these chapters sit in a line with a citation but not next to it (for example Ch. 6 lines 81, 141; Ch. 9 lines 149, 173, 191, 195, 207, 408, 448; Ch. 10 lines 371-380; Ch. 12 lines 295, 334-335, 360). Many are not Scripture or CCC (Missal, Fathers, Patrick's own words), but each needs a look.
+1. The scan now also reads key-verse lists (`- **Romans 8:2:** "..."`): 407 quotes, 392 pass; the one new FAIL (Ch. 10 list, "Behold, the Lamb of God" under "John 1:29; Revelation 19:9") is John 1:29 and passes there.
+2. Checked by hand, all PASS in RSV and RSVCE: Genesis 1:27 (Ch. 6), John 17:21 (Ch. 6), Mark 12:29-31 and Mark 7:9-13 with their inner quotes (Ch. 9), Matthew 5:4 and 5:7 (Ch. 12, no citation given), CCC 31 (Ch. 12).
+3. The other quoted passages in these chapters are not Scripture or CCC (Missal, Rite of Penance, Augustine, Aquinas, Leo XIV, Barron, *Verbum Domini*, the book's own lines); they belong to the footnote check (T2277), not this one.
+4. Ch. 10 line 288 "one will, one purpose, one love" quotes the book's own line 50; fine.
+
+The quote check of the Introduction and Chapters 1-12 is complete.
