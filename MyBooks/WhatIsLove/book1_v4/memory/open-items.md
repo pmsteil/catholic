@@ -114,6 +114,8 @@ The task, in his words: we say truth, justice, mercy and sacrifice are bound in 
 
 ### 39. Ch. 10 — creation as an act of love, not power (CCC 1)
 
+✅ **Done 2026-12-04** — Patrick accepted the redlines in the chapter proposals (T2283).
+
 *Opened 2026-09-18, out of the Ch. 3 life-giving work. Patrick's argument, in his words: God “created” the existence we find ourselves in, and he sees this as an act of His love rather than just raw power.*
 
 **Where it goes:** Ch. 10, “How Love Creates Life-Giving Communion.” Ch. 10 currently has no creation material at all — it goes straight to procreation and spiritual fruitfulness without ever saying that existence itself is a gift of love.
@@ -125,6 +127,8 @@ Also unmade anywhere in the book: that only the living can mean truth, justice, 
 **Hand-off from Ch. 6 (2026-09-24, entry 47):** Ch. 6’s “We are alive, and the rock is not” now states the fact that we are living dust and a rock is not. Build on it here; do not restate it.
 
 ### 40. Gratitude — the strongest “ought” for worship, and it is missing
+
+✅ **Done 2026-12-04** — Patrick accepted the redlines in the chapter proposals (T2283).
 
 ✅ **Ch. 7 half done 2026-09-24 — see entry 59.** Settled: the argument lives in Ch. 7 (Virtue of Religion section), with CCC 2007, Psalm 116:12–14 and St. Bernard’s “I owe Him myself twice over.” Still open only if Patrick wants Ch. 10 (todo 39) or the Preface’s Bill LaBarr line to point back to it.
 
