@@ -72,6 +72,8 @@
 
 ### 61. Divine simplicity — the four are one in God, never “parts” of Him (book-wide review)
 
+✅ **Done 2026-12-04** — Patrick accepted the redlines in the chapter proposals (T2278).
+
 *Opened 2026-09-25 at Patrick's request.*
 
 The task, in his words: we say truth, justice, mercy and sacrifice are bound in love, which is to say they are integral to God's nature and essence. They are not “parts of God” but one with Him. Review the book so that nothing describes them as if they were parts, which would go against divine simplicity.
