@@ -370,3 +370,4 @@ reference · status · date
 - Benedict XVI, Jesus of Nazareth ch. 4 (fragment; full sentence not seen) · verified · 2026-10-16
 - RSVCE John 14:6 · verified · 2026-10-16
 - CCC 1260 first sentence (GS 22) · canonical · 2026-10-16
+- other/blm-what-we-believe-2020-04-08.json "disrupt the Western-prescribed nuclear family structure requirement" (Wayback 20200408020723) · verified · 2026-12-04
