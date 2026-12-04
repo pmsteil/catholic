@@ -6,7 +6,7 @@
 
 - **Title:** *What Is Love? God's Perfect Love*
 - **Status:** Final editing (Part 1 through Ch. 16 written). Surgical editing, not drafting.
-- **Core Definition:** *"God's Perfect Love is the sacred gift of covenant which binds truth, justice, mercy and sacrifice into life-giving communion."* — word-for-word, no variation.
+- **Core Definition:** *"God's Perfect Love is the sacred gift of covenant which binds truth, justice, mercy and sacrifice into life-giving communion."* — word-for-word, no variation. `bin/check_definition.py` checks every chapter (variants, wrong lead, Oxford comma) and runs as the repo's pre-commit hook (`git config core.hooksPath .githooks` once per clone).
 - **Scripture:** RSV translation, always.
 - **Length:** No target and no ceiling. A chapter runs as long as its argument requires. Judge it by robustness, proportion to its purpose, and freedom from repetition that adds nothing — never by word count. (See `memory.html` §1, Writing Guidelines.)
 - **Chapter files:** `chapters/chapter_##.md`
