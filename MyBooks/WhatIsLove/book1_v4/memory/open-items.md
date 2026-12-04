@@ -96,6 +96,8 @@ The task, in his words: we say truth, justice, mercy and sacrifice are bound in 
 
 ### 44. Sacrifice and self-gift — a deep dive on the two words, book-wide
 
+✅ **Done 2026-12-04** — Patrick accepted the redlines in the chapter proposals (T2279).
+
 *Opened 2026-09-19 at Patrick's request, at the close of the Ch. 5 pass.*
 
 **The task, in his words:** do a deep dive into the differences between the word *sacrifice* and *self-gift*, to see whether we need to pivot or adjust the wording anywhere — in the definition or in the prose of the book.
