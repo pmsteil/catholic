@@ -38,6 +38,8 @@
 
 ### 129. The open hand — re-examine the metaphor for faith, and find a closer one (book-wide)
 
+✅ **Done 2026-12-04** — Patrick accepted the redlines in the chapter proposals (T2280).
+
 *Opened 2026-10-01 at Patrick's request, during the Ch. 10 bishop-readiness pass.*
 
 **The task, in his words:** re-evaluate the open-hand metaphor. The Reformed use this image, and it is not quite what we mean by faith. We mean the submission of the intellect and the will to the goodness, truth and beauty of God, to His love. We probably need another metaphor that is closer.
