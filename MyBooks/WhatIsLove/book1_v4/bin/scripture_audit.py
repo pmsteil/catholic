@@ -12,7 +12,9 @@ uses is a versification index built from two public-domain texts:
   KJVA  King James Version with Apocrypha (1611/1769; English, Hebrew-order
         numbering, which the RSV follows), used first.
   DRC   Douay-Rheims Challoner (1752), used when a reference does not exist
-        in KJVA numbering (Esther 11-16, Daniel 13-14, and so on).
+        in KJVA numbering, ONLY for the deuterocanonical parts (Esther 11-16,
+        Daniel 13-14, Tobit, Sirach...); a DRC-only Psalm or Malachi verse is
+        a bad reference, since DRC numbering is not RSV numbering.
 
 bin/data/versification.json keeps only numbers: the verse count of each
 chapter, and for KJVA the word count of each verse. bin/data/pd-words.json.gz
@@ -30,12 +32,19 @@ Commands
                         gratis limit is 500): a verse counts once, however
                         often it is quoted, and a partly quoted verse counts
                         as one; a cited range counts every verse in it, so the
-                        count is an upper bound;
+                        count is an upper bound (a lower estimate counts only
+                        the range verses that hold the quoted words); the
+                        worst case adds key-verse lines and possible quotes
+                        (a 'cf.' citation or words between quote and citation
+                        when a nearby quote matches the cited verses);
                      2. adapted-quote flags (see below);
                      3. bad references (verse or chapter that does not exist,
                         reversed range, unknown book) in ANY citation.
                    --json PATH    write every finding as JSON
                    --md PATH      write a Markdown report (Patrick's check list)
+                   --refs PATH    drift report against PATH (the old
+                                  scripture-references.md), then regenerate
+                                  PATH as script output (the audit trail)
 
 What counts as a quotation: text in double quotes followed by its citation
 ("..." (John 3:16), "..." — John 3:16, a blockquote epigraph with a
@@ -118,6 +127,10 @@ _NAME_RE = "|".join(sorted((re.escape(n) for n in _names), key=len, reverse=True
 BOOK_RE = rf"(?:(?:[1-3]|I{{1,3}})\s?)?(?:{_NAME_RE})\.?"
 VERSES = r"\d+:\d+[a-c]?(?:\s*[–—-]\s*\d+(?::\d+)?[a-c]?)?(?:\s*,\s*\d+(?:\s*[–-]\s*\d+)?(?!\d|:\d|\s+[A-Z]))*"
 CITE_RE = re.compile(rf"\b({BOOK_RE})\s+({VERSES}(?:\s*;\s*(?:{BOOK_RE}\s+)?{VERSES})*)")
+# DRC is used only where RSV-CE follows the Vulgate parts that KJVA lacks or numbers apart
+DRC_FALLBACK = {"Tobit", "Judith", "Esther", "1 Maccabees", "2 Maccabees", "Wisdom", "Sirach",
+                "Baruch", "Daniel"}
+POSSIBLE_MATCH = 0.6  # an unpaired quote near a citation at or above this share: possible quote
 LOW_MATCH = 0.5      # quote below this share of words found in the verses: flag
 KEYVERSE_MATCH = 0.6  # key-verse line at or above this share: it reproduces wording
 WORD_RE = re.compile(r"[A-Za-z]+(?:['’][A-Za-z]+)?")
@@ -274,6 +287,8 @@ class Index:
             return None, "range runs backwards"
         problems = []
         for src in ("KJVA", "DRC"):
+            if src == "DRC" and s.book not in DRC_FALLBACK:
+                break                      # DRC numbering (Psalms, Malachi...) is not RSV numbering
             counts = self.counts(src, s.book)
             if not counts:
                 problems.append(f"{src}: book not in index")
@@ -328,6 +343,9 @@ class Cite:
     kjv_words: int | None = None
     match: float | None = None   # share of the quote's content words found in KJVA/DRC
     reproduced: list[tuple[str, int, int]] = field(default_factory=list)  # key-verse lines
+    core: list[tuple[str, int, int]] = field(default_factory=list)  # verses that hold the quoted words
+    possible: list[tuple[str, int, int]] = field(default_factory=list)  # cross-ref that may reproduce text
+    possible_quote: str = ""
 
 
 def normalize(text: str) -> str:
@@ -412,10 +430,23 @@ def quote_role(text: str, i: int) -> str:
 def quote_after(text: str, end: int) -> str | None:
     """Key-verse style: 'John 3:16: "..."' or 'John 3:16 — "..."'."""
     tail = text[end:]
-    m = re.match(r'\s*\)?\s*[:—–-]{1,2}\s*"([^"]{6,})"', tail)
+    m = re.match(r'\s*\)?\s*(?:[:—–-]{1,2}|\()\s*"([^"]{6,})"', tail)
     if m:
         return m.group(1)
     return None
+
+
+def quote_after_leadin(text: str, end: int) -> str | None:
+    """'Psalm 85:10-12 finds its fulfillment: "..."': a short clause between
+    the citation and the quote. The caller keeps it only if its words match
+    the cited verses, so a quote of something else is not taken."""
+    m = re.match(r'[^".!?;()]{1,60}?[:,]\s*"([^"]{6,})"', text[end:])
+    return m.group(1) if m else None
+
+
+def quotes_in(text: str) -> list[str]:
+    """Every double-quoted span in a paragraph (for possible-quote checks)."""
+    return [m.group(1) for m in re.finditer(r'"([^"]{6,})"', text)]
 
 
 def is_cross(text: str, pos: int) -> bool:
@@ -454,7 +485,12 @@ def scan_file(path: Path, index: Index) -> list[Cite]:
                     c.problems.append(f"{s.label()}: {problem}")
                 else:
                     c.verses += index.verses(s, src)
-            q = None if is_cross(text, start) else (quote_before(text, start) or quote_after(text, end))
+            cross = is_cross(text, start)
+            q = None if cross else (quote_before(text, start) or quote_after(text, end))
+            if q is None and not cross and c.verses:
+                lead = quote_after_leadin(text, end)
+                if lead and (index.match(lead, c.verses) or 0) >= LOW_MATCH:
+                    q = lead
             if q is not None:
                 c.kind, c.quote = "quoted", q.strip()
             elif re.match(r"\s*[-+]\s+$", text[:start]):
@@ -464,8 +500,26 @@ def scan_file(path: Path, index: Index) -> list[Cite]:
                 c.reproduced = keyverse_reproduced(c, index)
             if c.kind == "quoted":
                 flag(c, index)
+                core = index.cover(c.quote, c.verses) if len(c.verses) > 1 else []
+                c.core = core or list(c.verses)
+            elif c.kind == "cross" and c.verses and not c.problems:
+                possible_quote(c, text, index)
             cites.append(c)
     return cites
+
+
+def possible_quote(c: Cite, text: str, index: Index) -> None:
+    """A cross-reference ('cf.', or words between quote and citation) whose
+    paragraph holds a quote that matches the cited verses: it may reproduce
+    text, so it goes into the worst case, never silently dropped."""
+    for q in quotes_in(text):
+        if len(content_words(q)) < 3:
+            continue
+        m = index.match(q, c.verses)
+        if m is not None and m >= POSSIBLE_MATCH:
+            c.possible = index.cover(q, c.verses) or list(c.verses)
+            c.possible_quote = q.strip()
+            return
 
 
 def keyverse_reproduced(c: Cite, index: Index) -> list[tuple[str, int, int]]:
@@ -533,13 +587,17 @@ def summarize(cites: list[Cite]) -> dict:
     # unquoted key-verse lines count only when they reproduce the verse's wording
     # (or when the public-domain word check cannot judge them: worst case)
     keyv = {v for c in cites if c.kind == "keyverse" for v in c.reproduced} - set(quoted)
+    poss = {v for c in cites if c.kind == "cross" for v in c.possible} - set(quoted) - keyv
+    core = {v for c in cites if c.kind == "quoted" for v in c.core}
     by_book: dict[str, int] = {}
     for b, _, _ in quoted:
         by_book[b] = by_book.get(b, 0) + 1
     return {
         "quoted_verses": len(quoted),
         "keyverse_extra_verses": len(keyv),
-        "worst_case": len(quoted) + len(keyv),
+        "possible_extra_verses": len(poss),
+        "worst_case": len(quoted) + len(keyv) + len(poss),
+        "quoted_verses_core": len(core),
         "limit": 500,
         "quotations": sum(c.kind == "quoted" for c in cites),
         "citations": len(cites),
@@ -552,12 +610,14 @@ def strong(cites: list[Cite]) -> list[Cite]:
     return [c for c in cites if c.kind == "quoted" and c.flags]
 
 
-def write_md(path: Path, cites: list[Cite], summary: dict) -> None:
+def write_md(path: Path, cites: list[Cite], summary: dict, drift: list[str] | None = None) -> None:
     out = ["# Scripture audit (open items 26 and 28)", "",
            "Made by `bin/scripture_audit.py scan`. Public-domain versification only (KJVA, DRC); no RSV text.", "",
            f"- Quoted verses, de-duplicated: **{summary['quoted_verses']}** (limit {summary['limit']})",
-           f"- Extra verses in unquoted key-verse lists: {summary['keyverse_extra_verses']}"
-           f" (worst case {summary['worst_case']})",
+           f"- Lower estimate (only the verses of a cited range that hold the quoted words): {summary['quoted_verses_core']}",
+           f"- Extra verses in unquoted key-verse lists: {summary['keyverse_extra_verses']}",
+           f"- Extra verses from possible quotes (a 'cf.' citation, or words between quote and citation): {summary['possible_extra_verses']}",
+           f"- **Worst case: {summary['worst_case']}** (limit {summary['limit']})",
            f"- Quotations found: {summary['quotations']}; citations of any kind: {summary['citations']}", ""]
     bad = [c for c in cites if c.problems]
     out += ["## Bad references", ""]
@@ -577,9 +637,97 @@ def write_md(path: Path, cites: list[Cite], summary: dict) -> None:
                 f"   - Why: {plain_reasons(c)}",
                 f"   - Book text: \"{c.quote}\"",
                 "   - Answer: [ ] same  [ ] differs   RSV: ", ""]
-    out += ["## Verses quoted by book", ""]
+    poss = [c for c in cites if c.kind == "cross" and c.possible]
+    out += ["## Possible quotes counted only in the worst case", "",
+            "A quote stands near these citations, but the citation is a 'cf.' or has words between it",
+            "and the quote. Their verses are in the worst case, not in the main count.", ""]
+    out += [f"- {c.file}:{c.line} {', '.join(f'{b} {ch}:{v}' for b, ch, v in c.possible)}: \"{c.possible_quote[:90]}\""
+            for c in poss] or ["None."]
+    weak = [c for c in cites if c.kind == "quoted" and c.weak and not c.flags]
+    comp = [c for c in weak if "COMPOSITE" in c.weak]
+    frag = [c for c in weak if "FRAGMENT" in c.weak]
+    low = [c for c in weak if any(w.startswith("LOWMATCH") for w in c.weak)]
+    out += ["", "## Weak signals (not on the check list)", "",
+            f"{len(weak)} quotes have only weak signals. They are set aside, not checked by Patrick, for these reasons:", "",
+            f"- FRAGMENT ({len(frag)}): the quote starts lowercase or has no end mark. A partial verse woven into a",
+            "  sentence is normal and allowed; only a cut inside the quote (ELLIPSIS) shows adaptation.",
+            f"- LOWMATCH ({len(low)}): few words are shared with KJVA/DRC. RSV wording often differs from both,",
+            "  so this alone does not show a change.",
+            f"- COMPOSITE without a cut ({len(comp)}): one quote cited to two places with the same words",
+            "  (for example \"God is love\", 1 John 4:8, 16). Listed here so each can be seen:", ""]
+    out += [f"  - {c.file}:{c.line} {'; '.join(sp.label() for sp in c.spans)}: \"{c.quote[:80]}\"" for c in comp]
+    if drift is not None:
+        out += ["", "## Drift against the previous scripture-references.md", ""] + drift
+    out += ["", "## Verses quoted by book", ""]
     out += [f"- {b}: {n}" for b, n in summary["by_book"].items()]
     out += ["", "## All quoted verses (audit trail)", "", ", ".join(summary["verse_list"])]
+    path.write_text("\n".join(out) + "\n", encoding="utf-8")
+
+
+def verse_key(v: tuple[str, int, int]) -> tuple[int, int, int]:
+    return (BOOKS.index(v[0]), v[1], v[2])
+
+
+def old_refs(path: Path) -> tuple[set, set]:
+    """(quoted verses, all cited verses) listed in an existing references file."""
+    quoted, cited, in_quoted = set(), set(), False
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("#"):
+            in_quoted = "Direct Quotation" in line
+            continue
+        for m in CITE_RE.finditer(normalize(line)):
+            for sp in parse_citation(m.group(1), m.group(2)):
+                vs = {(sp.book, sp.ch, v) for v in range(sp.v1, sp.v2 + 1)} if sp.ch == sp.ch2 \
+                    and sp.book in BOOKS else set()
+                cited |= vs
+                if in_quoted:
+                    quoted |= vs
+    return quoted, cited
+
+
+def drift_report(path: Path, cites: list[Cite]) -> list[str]:
+    """What changed between an existing references file and the manuscript now."""
+    if not path.exists():
+        return [f"No file at {path.name}; nothing to compare."]
+    oq, oc = old_refs(path)
+    nq = {v for c in cites if c.kind == "quoted" for v in c.verses}
+    nc = {v for c in cites for v in c.verses}
+    fmt = lambda vs: ", ".join(f"{b} {ch}:{v}" for b, ch, v in sorted(vs, key=verse_key)) or "none"
+    return [f"- Quoted verses: {len(oq)} in the old file, {len(nq)} now.",
+            f"- Cited verses of any kind: {len(oc)} in the old file, {len(nc)} now.",
+            f"- Quoted now, not listed as quoted before ({len(nq - oq)}): {fmt(nq - oq)}", "",
+            f"- Listed as quoted before, not quoted now ({len(oq - nq)}): {fmt(oq - nq)}", "",
+            f"- Cited before, cited nowhere now ({len(oc - nc)}): {fmt(oc - nc)}"]
+
+
+def chapter_title(path: Path) -> str:
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("# "):
+            return normalize(line[2:]).strip()
+    return path.stem
+
+
+def write_refs(path: Path, files: list[Path], cites: list[Cite], summary: dict) -> None:
+    """scripture-references.md as script output: the fair-use audit trail."""
+    out = ["# Scripture References - What Is Love? God's Perfect Love", "",
+           "Generated by `bin/scripture_audit.py scan --refs scripture-references.md`. Do not edit by hand;",
+           "run the scan again after chapter edits. Translation: RSV (see the notice in `1_frontmatter.md`).", "",
+           f"- Quoted verses, de-duplicated: {summary['quoted_verses']} (worst case {summary['worst_case']}; RSV gratis limit 500)",
+           f"- Quotations: {summary['quotations']}; citations of any kind: {summary['citations']}", "", "---", ""]
+    for f in files:
+        mine = [c for c in cites if c.file == f.name]
+        if not mine:
+            continue
+        out += [f"## {chapter_title(f)} (`{f.name}`)", "", "### Direct Quotations", ""]
+        q = [c for c in mine if c.kind == "quoted"]
+        out += [f"- **{'; '.join(sp.label() for sp in c.spans)}** (line {c.line}): \"{c.quote}\"" for c in q] or ["- None"]
+        out += ["", "### Mentioned References", ""]
+        m = [c for c in mine if c.kind != "quoted"]
+        out += [f"- {'; '.join(sp.label() for sp in c.spans)} (line {c.line}{', key-verse line' if c.kind == 'keyverse' else ''})"
+                for c in m] or ["- None"]
+        out += ["", "---", ""]
+    out += ["## Complete list of unique quoted verses (numbered for fair-use tracking)", ""]
+    out += [f"{n}. {v}" for n, v in enumerate(summary["verse_list"], 1)]
     path.write_text("\n".join(out) + "\n", encoding="utf-8")
 
 
@@ -612,8 +760,10 @@ def cmd_scan(args: argparse.Namespace) -> int:
     cites = [c for f in files for c in scan_file(f, index)]
     summary = summarize(cites)
     print(f"Quoted verses (de-duplicated): {summary['quoted_verses']}  (limit 500)")
-    print(f"Extra verses in unquoted key-verse lists: {summary['keyverse_extra_verses']}"
-          f"  (worst case {summary['worst_case']})")
+    print(f"Lower estimate (range verses that hold the quoted words): {summary['quoted_verses_core']}")
+    print(f"Extra verses in unquoted key-verse lists: {summary['keyverse_extra_verses']}")
+    print(f"Extra verses from possible quotes (cf. or words between): {summary['possible_extra_verses']}")
+    print(f"Worst case: {summary['worst_case']}  (limit 500)")
     print(f"Quotations: {summary['quotations']}   citations of any kind: {summary['citations']}")
     print("\nBAD REFERENCES")
     for c in cites:
@@ -633,10 +783,18 @@ def cmd_scan(args: argparse.Namespace) -> int:
                            "flags": c.flags, "weak": c.weak, "problems": c.problems,
                            "verses": len(c.verses), "kjv_words": c.kjv_words,
                            "match": c.match,
-                           "reproduced": [f"{b} {ch}:{v}" for b, ch, v in c.reproduced]} for c in cites],
+                           "reproduced": [f"{b} {ch}:{v}" for b, ch, v in c.reproduced],
+                           "core": [f"{b} {ch}:{v}" for b, ch, v in c.core],
+                           "possible": [f"{b} {ch}:{v}" for b, ch, v in c.possible],
+                           "possible_quote": c.possible_quote} for c in cites],
         }, indent=1, ensure_ascii=False), encoding="utf-8")
+    drift = drift_report(Path(args.refs), cites) if args.refs else None
+    if drift:
+        print("\nDRIFT AGAINST " + args.refs + "\n  " + "\n  ".join(d for d in drift if d))
     if args.md:
-        write_md(Path(args.md), cites, summary)
+        write_md(Path(args.md), cites, summary, drift)
+    if args.refs:
+        write_refs(Path(args.refs), files, cites, summary)
     return 0
 
 
@@ -698,6 +856,7 @@ def main(argv: list[str] | None = None) -> int:
     sp.add_argument("files", nargs="*", help="chapter files (default: the build profile)")
     sp.add_argument("--json", help="write all findings as JSON")
     sp.add_argument("--md", help="write a Markdown check list")
+    sp.add_argument("--refs", help="compare with this references file (drift report), then regenerate it")
     args = ap.parse_args(argv)
     return {"index": cmd_index, "scan": cmd_scan}[args.cmd](args)
 

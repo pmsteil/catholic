@@ -4,7 +4,7 @@
 
 ### 179. ✅ Pope-quote citations fixed (Ch. 6, Ch. 8) (2026-12-03)
 
-Opened 2026-11-12 (Ambrose task 16; logged in git a024f42). Fixed in the chapters by commit c0a3f01: Ch. 6 note 2 now cites Leo XIV's address to the International Course of the Tribunal of the Roman Rota (21 Nov 2025); Ch. 8 now attributes “Every person therefore is invited to ‘repent’ and to ‘believe’ in God's merciful love” to St. John Paul II, *Redemptoris Missio* (1990) §13. Ch. 16 no longer carries either quote. memory/structure.md still named the Roman Curia; its fix is proposed on the doc review page (T2276). The old “Roman Curia” note in `chapters/AGENTS.md` is proposed for correction on the doc review page (Ambrose T2276). Closed under T2276.
+Opened 2026-11-12 (Ambrose task 16; logged in git a024f42). Fixed in the chapters by commit c0a3f01: Ch. 6 note 2 now cites Leo XIV's address to the International Course of the Tribunal of the Roman Rota (21 Nov 2025); Ch. 8 now attributes “Every person therefore is invited to ‘repent’ and to ‘believe’ in God's merciful love” to St. John Paul II, *Redemptoris Missio* (1990) §13. Ch. 16 no longer carries either quote. `memory/structure.md` still named the Roman Curia; its fix is proposed on the doc review page (T2276). The old “Roman Curia” note in `chapters/AGENTS.md` is proposed for correction on the doc review page (Ambrose T2276). Closed under T2276.
 
 ### 199. ✅ Ch. 12 — Redline 1b: Patrick’s ten notes on Redline 1 (2026-10-18)
 

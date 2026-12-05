@@ -156,6 +156,8 @@ Do this as its own pass, after doctrinal work settles, and per chapter with a re
 
 ### 28. Scripture verification tooling — adapted-quote sweep and reference validator
 
+✅ **Tooling built 2026-12-04 (T1711)** in `bin/scripture_audit.py` (tests: `bin/test_scripture_audit.py`), on a public-domain KJVA and Douay-Rheims index only, no RSV text. It does every check listed below: length-versus-range (SHORT, LONG), structural flags (ELLIPSIS, BRACKET, COMPOSITE; lowercase and no-end-mark fragments listed as weak signals), reference validation (0 bad references), the de-duplicated count (item 26), and the drift report. `scripture-references.md` is now script output: `scan --md scripture-audit.md --refs scripture-references.md`. **Still open:** Patrick checks the 18 flagged quotes in his own RSV (task \#2391); then restore each to verbatim RSV or recast it as a paraphrase.
+
 *Sidelined 2026-08-29 at Patrick's direction. Captured here in full so the next session does not have to re-derive it — especially the copyright constraint.*
 
 **Why this exists.** The front matter no longer carries the sentence "Some quotations have been adapted or shortened for readability" (removed 2026-08-29, item 27), and the standing rule is now that Scripture is quoted in full and verbatim. That converts a disclaimer into a defect list: *any* adapted, shortened, or composited quotation still in the manuscript is now something the copyright notice contradicts. Every one must be restored to verbatim RSV or recast as an explicit paraphrase outside quotation marks.
@@ -177,6 +179,8 @@ Do this as its own pass, after doctrinal work settles, and per chapter with a re
 **Folded in: `scripture-references.md` needs a rebuild, not an edit.** That file is badly stale and cannot serve as the fair-use audit trail in its current state. It is built on the *pre-renumber* chapter structure — it lists "Chapter 11: Proof for the Existence of God" and stops at "Chapter 16: The Gospel," which is the numbering from before Prudence was inserted as the new Ch. 11. It logs 189 direct quotations against roughly 900 citations in the live chapters, names RSV-2CE 26 times, carries "Permission pending" language superseded by item 27, and its footer still reads "Last updated: \[Current Date\]." Its "Complete List of Unique Scripture References (Numbered for Fair Use Tracking)" — precisely the artifact item 26 requires — rests on that stale base. Regenerate it as script output rather than maintaining it by hand.
 
 ### 26. Formal RSV verse count for the copyright notice
+
+✅ **Settled 2026-12-04 (T1711): under 500.** `bin/scripture_audit.py scan` counts **392** quoted verses, de-duplicated (a cited range counts in full; 372 if only the range verses that hold the quoted words count). Worst case, with unquoted key-verse lines and possible quotes near a “cf.” citation: **423**. The notice in `1_frontmatter.md` is sufficient; no Friendship Press licence is needed. Rerun the scan after chapter edits. Report: `scripture-audit.md`.
 
 The RSV gratis-use policy (National Council of Churches / Friendship Press) allows up to **500 verses** to be quoted without written permission or fee, provided the total is also less than one complete book of the Bible and less than 50% of the work's total words. The latter two conditions are comfortably satisfied — Matthew is the most-quoted book at roughly 105 of its 1,071 verses, and Scripture is a small fraction of the manuscript's word count. **The 500-verse condition is not yet settled.**
 
