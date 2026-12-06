@@ -267,8 +267,8 @@ def main():
     ap.add_argument("--safe", type=float, default=0.25, help="safe zone inside trim, inches (default 0.25)")
     ap.add_argument("--dpi", type=int, default=300, help="raster resolution (default 300)")
     ap.add_argument("--crucifix", default=str(HERE / "assets/crucifix.png"))
-    ap.add_argument("--rope", default=str(HERE / "assets/rope-mask.png"), help="rope ring alpha mask ('' = vector cord)")
-    ap.add_argument("--rope-rfrac", type=float, default=0.4374, help="rope centerline radius / mask width (printed by rope_mask.py)")
+    ap.add_argument("--rope", default=str(HERE / "assets/rope-mask2.png"), help="rope ring alpha mask (rope_draw.py) ('' = vector cord)")
+    ap.add_argument("--rope-rfrac", type=float, default=0.42, help="rope centerline radius / mask width (printed by rope_mask.py)")
     ap.add_argument("--rope-scale", type=float, default=1.0, help="rope ring radius as a fraction of the sign circle (default 1.0)")
     ap.add_argument("--out", default=str(HERE / "out"))
     o = ap.parse_args()
@@ -282,7 +282,7 @@ def main():
     o.cru_href = "../assets/crucifix.png" if cru == (HERE / "assets/crucifix.png") else cru.as_uri()
 
     o.rope_rfrac = o.rope_rfrac
-    o.rope_href = "../assets/rope-mask.png" if o.rope else ""
+    o.rope_href = "../assets/rope-mask2.png" if o.rope else ""
     rope = pathlib.Path(o.rope).resolve() if o.rope else None
 
     full = svg_doc(o, px, build_front(o, px))

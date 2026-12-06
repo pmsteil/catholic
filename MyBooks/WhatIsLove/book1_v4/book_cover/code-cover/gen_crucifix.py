@@ -3,7 +3,7 @@
 # ///
 """Generate ONLY the gold crucifix (default) or, with --rope, ONLY the rope ring mask, with Gemini (4K).
 
-Usage: GEMINI_API_KEY=... uv run gen_crucifix.py OUT.png [--rope]
+Usage: GEMINI_API_KEY=... uv run gen_crucifix.py OUT.png [--rope [--ref IMAGE.png]]
 Then cut out the background with: uv run cutout.py OUT.png assets/crucifix.png
 """
 import os, sys, json, base64, urllib.request
@@ -23,7 +23,16 @@ rope = ("Simple flat black silhouette icon on pure white, top-down, symmetric: O
         "Rope thickness about 2 percent of the image width. No outlines-only drawing, no shading, no gray, no text.")
 if "--rope" in sys.argv:
     prompt = rope
-body = {"contents": [{"parts": [{"text": prompt}]}],
+parts = [{"text": prompt}]
+if "--ref" in sys.argv:
+    ref = sys.argv[sys.argv.index("--ref") + 1]
+    parts.insert(0, {"inlineData": {"mimeType": "image/png", "data": base64.b64encode(open(ref, "rb").read()).decode()}})
+    prompt = parts[1]["text"] = ("Redraw ONLY the rope ring from this book-cover crop as clean flat black line art on pure white, "
+        "same layout and proportions exactly: one continuous thin twisted rope following one circle, long arcs, small compact knots "
+        "at top, bottom, left and right (each knot only a little wider than the rope), and short gaps on the four diagonals. "
+        "Leave out the book, scales, hand, chalice and crucifix completely. Rope solid black with thin white diagonal twist lines. "
+        "Thin rope: about 1.5 percent of the image width. Centered, filling the square with a small margin. No gray, no shading, no text.")
+body = {"contents": [{"parts": parts}],
         "generationConfig": {"responseModalities": ["IMAGE"],
                              "imageConfig": {"aspectRatio": "1:1" if "--rope" in sys.argv else "2:3", "imageSize": "4K"}}}
 r = urllib.request.Request(
