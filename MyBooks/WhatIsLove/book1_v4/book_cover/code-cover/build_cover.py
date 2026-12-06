@@ -208,25 +208,25 @@ def defs(px):
 </radialGradient>
 <filter id="deboss" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
   <!-- pressed floor: a little darker than the cloth, keeps the cloth texture showing through -->
-  <feFlood flood-color="#000" flood-opacity="0.16" result="dk"/>
+  <feFlood flood-color="#000" flood-opacity="0.34" result="dk"/>
   <feComposite in="dk" in2="SourceAlpha" operator="in" result="floor"/>
   <!-- inner shadow on the upper inside edge -->
-  <feGaussianBlur in="SourceAlpha" stdDeviation="{2.2*u:.2f}" result="b"/>
-  <feOffset in="b" dx="0" dy="{2.6*u:.2f}" result="bo"/>
+  <feGaussianBlur in="SourceAlpha" stdDeviation="{3.0*u:.2f}" result="b"/>
+  <feOffset in="b" dx="0" dy="{4.0*u:.2f}" result="bo"/>
   <feComposite in="SourceAlpha" in2="bo" operator="out" result="rim"/>
-  <feFlood flood-color="#12040a" flood-opacity="0.85"/>
+  <feFlood flood-color="#0a0205" flood-opacity="0.95"/>
   <feComposite in2="rim" operator="in" result="innershadow"/>
   <!-- light lower outside edge -->
-  <feOffset in="SourceAlpha" dx="0" dy="{1.6*u:.2f}" result="down"/>
+  <feOffset in="SourceAlpha" dx="0" dy="{2.6*u:.2f}" result="down"/>
   <feComposite in="down" in2="SourceAlpha" operator="out" result="lip"/>
   <feGaussianBlur in="lip" stdDeviation="{0.8*u:.2f}" result="lipb"/>
-  <feFlood flood-color="#e0aab4" flood-opacity="0.42"/>
+  <feFlood flood-color="#e8b4be" flood-opacity="0.62"/>
   <feComposite in2="lipb" operator="in" result="hilite"/>
   <!-- faint dark upper outside edge (the cloth folding into the press) -->
-  <feOffset in="SourceAlpha" dx="0" dy="{-1.2*u:.2f}" result="up"/>
+  <feOffset in="SourceAlpha" dx="0" dy="{-2.0*u:.2f}" result="up"/>
   <feComposite in="up" in2="SourceAlpha" operator="out" result="toplip"/>
   <feGaussianBlur in="toplip" stdDeviation="{0.8*u:.2f}" result="toplipb"/>
-  <feFlood flood-color="#000" flood-opacity="0.25"/>
+  <feFlood flood-color="#000" flood-opacity="0.45"/>
   <feComposite in2="toplipb" operator="in" result="topshade"/>
   <feMerge><feMergeNode in="floor"/><feMergeNode in="innershadow"/><feMergeNode in="hilite"/><feMergeNode in="topshade"/></feMerge>
 </filter>
