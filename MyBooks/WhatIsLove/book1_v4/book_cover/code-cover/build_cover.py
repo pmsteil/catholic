@@ -18,7 +18,7 @@ Outputs (in --out):
   front-cover-guides.png same PNG with trim (red) and safe-zone (cyan) lines, for checks
   deboss-closeup.png     100 % crop of the cord and a sign
   cloth-<name>.png       with --cloth NAME only (four-threads, hidden-definition, tightens,
-                         frayed, light, linen): the same cover on a variant cloth; nothing else is written
+                         frayed, light, linen, scripture-light): the same cover on a variant cloth; nothing else is written
 
 Full wrap later: build_front() returns the SVG group for the front panel in
 panel coordinates. A wrap builder would call it with x offset
@@ -219,7 +219,32 @@ def cloth_filter(fid, u, f=1.0, c=1.0):
 
 DEFINITION = ("God\u2019s Perfect Love is the sacred gift of covenant which binds truth, justice, "
               "mercy and sacrifice into life-giving communion.")
-CLOTHS = ["four-threads", "hidden-definition", "tightens", "frayed", "light", "linen"]
+CLOTHS = ["four-threads", "hidden-definition", "tightens", "frayed", "light", "linen", "scripture-light"]
+
+# RSV-CE, checked word for word with the catholic-quote-cache skill (resources/quote-cache/bible/RSVCE)
+SCRIPTURE = [
+    ("You, therefore, must be perfect, as your heavenly Father is perfect.", "Matt 5:48"),
+    ("God is love.", "1 John 4:8"),
+    ("We love, because he first loved us.", "1 John 4:19"),
+    ("Greater love has no man than this, that a man lay down his life for his friends.", "John 15:13"),
+    ("Love one another; even as I have loved you.", "John 13:34"),
+    ("Love is patient and kind.", "1 Cor 13:4"),
+    ("Love never ends.", "1 Cor 13:8"),
+    ("Perfect love casts out fear.", "1 John 4:18"),
+    ("For God so loved the world that he gave his only Son.", "John 3:16"),
+    ("While we were yet sinners Christ died for us.", "Rom 5:8"),
+    ("Love, which binds everything together in perfect harmony.", "Col 3:14"),
+    ("Love is strong as death.", "Song 8:6"),
+    ("It is finished.", "John 19:30"),
+    ("Behold, I make all things new.", "Rev 21:5"),
+    ("Steadfast love and faithfulness will meet; righteousness and peace will kiss each other.", "Ps 85:10"),
+    ("To do justice, and to love kindness, and to walk humbly with your God.", "Mic 6:8"),
+    ("I am the way, and the truth, and the life.", "John 14:6"),
+    ("You shall love the Lord your God with all your heart.", "Matt 22:37"),
+    ("You shall love your neighbor as yourself.", "Matt 22:39"),
+    ("Nothing in all creation will be able to separate us from the love of God in Christ Jesus our Lord.",
+     "Rom 8:39, adapted"),
+]
 
 
 def cloth_layer(o, px, ox, W, H, b, Y, u):
@@ -256,10 +281,34 @@ def cloth_layer(o, px, ox, W, H, b, Y, u):
                 i += 1
             y += 30 * u
         p.append(f'<g fill="#e8c4c8" opacity="0.085">' + "".join(lines) + '</g>')
-    elif v == "light":
+    if v == "scripture-light":
+        # each verse once or twice, flowed in sparse rows; refs smaller; out of the title and hook areas
+        size, rs = 15 * u, 10 * u
+        rows = [y for y in [Y(f / 1264) for f in range(30, 1180, 50)]
+                if not (95 < (y - b) / H * 1264 < 250 or 960 < (y - b) / H * 1264 < 1070)]
+        pieces, out = [], []
+        for txt, ref in SCRIPTURE * 2:
+            d1, w1 = text_path("\u201c" + txt + "\u201d", FONT_ITA, size, 0, 0)
+            d2, w2 = text_path(ref, FONT_REG, rs, 0, 0, 0.04)
+            pieces.append((d1, w1, d2, w2))
+        x0, x1, gap = ox, ox + W + 2 * b, 40 * u
+        k = 0
+        for ri, y in enumerate(rows):
+            x = x0 + ((ri * 0.43) % 1.0) * 160 * u - 60 * u
+            while k < len(pieces):
+                d1, w1, d2, w2 = pieces[k]
+                if x + w1 + 8 * u + w2 > x1 + 40 * u and x > x0 + 100 * u:
+                    break
+                out.append(f'<path transform="translate({x + w1/2:.1f} {y:.1f})" d="{d1}"/>')
+                out.append(f'<path transform="translate({x + w1 + 8*u + w2/2:.1f} {y:.1f})" d="{d2}"/>')
+                x += w1 + 8 * u + w2 + gap
+                k += 1
+        p.append(f'<g fill="#e8c4c8" opacity="0.085">' + "".join(out) + '</g>')
+    if v in ("light", "scripture-light"):
+        strong = v == "scripture-light"
         cx, cy = ox + b + W / 2, Y(560 / 1264)
-        p.append(f'<ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="{0.62*W:.1f}" ry="{0.55*H:.1f}" fill="url(#glow)"/>')
-        p.append(f'<rect {full} fill="url(#corners)"/>')
+        p.append(f'<ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="{0.62*W:.1f}" ry="{0.55*H:.1f}" fill="url(#{"glow2" if strong else "glow"})"/>')
+        p.append(f'<rect {full} fill="url(#{"corners2" if strong else "corners"})"/>')
     elif v == "frayed":
         # loose and fraying threads only in the outer band (bleed + part of the margin), center whole
         rnd = random.Random(5)
@@ -313,6 +362,10 @@ def variant_defs(px, W, H, b, ox):
   <rect x="{ox}" y="0" width="{W+2*b}" height="{H+2*b}" fill="url(#looseg)"/></mask>
 <radialGradient id="glow"><stop offset="0" stop-color="#d9907a" stop-opacity="0.16"/>
   <stop offset="0.5" stop-color="#b8606a" stop-opacity="0.06"/><stop offset="1" stop-color="#b8606a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glow2"><stop offset="0" stop-color="#e8a088" stop-opacity="0.34"/>
+  <stop offset="0.35" stop-color="#c8707a" stop-opacity="0.16"/><stop offset="1" stop-color="#b8606a" stop-opacity="0"/></radialGradient>
+<radialGradient id="corners2" cx="50%" cy="{cy*100:.1f}%" r="75%">
+  <stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.40"/></radialGradient>
 <radialGradient id="corners" cx="50%" cy="{cy*100:.1f}%" r="75%">
   <stop offset="0.5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.30"/></radialGradient>
 <radialGradient id="edgewear" cx="50%" cy="50%" r="72%">
