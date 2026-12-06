@@ -152,7 +152,7 @@ def build_front(o, px, ox=0.0, text=True, art=True):
         # vignette
         parts.append(f'<rect x="{ox}" y="0" width="{W+2*b}" height="{H+2*b}" fill="url(#vign)"/>')
         # bottom band
-        band_top = Y(1166 / 1264)
+        band_top = Y(1184 / 1264)
         parts.append(f'<rect x="{ox}" y="{band_top:.1f}" width="{W+2*b}" height="{H+2*b-band_top:.1f}" fill="{CLOTH_DARK}" opacity="0.78"/>')
         parts.append(f'<rect x="{ox}" y="{band_top:.1f}" width="{W+2*b}" height="{1.2*u:.1f}" fill="#000" opacity="0.25"/>')
 
@@ -184,7 +184,7 @@ def build_front(o, px, ox=0.0, text=True, art=True):
         d, _ = text_path("God’s Perfect Love", FONT_REG, 57 * u, cx, Y(226 / 1264)); t.append(d)
         d, _ = text_path("True love leads to life. False love leads to death.", FONT_ITA, 37 * u, cx, Y(1004 / 1264)); t.append(d)
         d, _ = text_path("Discover the difference.", FONT_REG, 40 * u, cx, Y(1050 / 1264)); t.append(d)
-        d, _ = text_path("ADVANCE READER’S COPY", FONT_REG, 21 * u, cx, Y(1219 / 1264), 0.16); t.append(d)
+        d, _ = text_path("ADVANCE READER’S COPY", FONT_REG, 15 * u, cx, Y(1229 / 1264), 0.16); t.append(d)
         parts.append(f'<g fill="{CREAM}" stroke="{CREAM}" stroke-width="{0.5*u:.2f}" filter="url(#textdepth)"><path d="{" ".join(t)}"/></g>')
     return "\n".join(parts)
 
