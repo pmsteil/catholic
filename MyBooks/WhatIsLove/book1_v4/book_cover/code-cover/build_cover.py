@@ -1,0 +1,322 @@
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["fonttools", "uharfbuzz", "resvg-py", "pillow", "cairosvg", "pypdf"]
+# ///
+"""Build the front cover of "What Is Love? God's Perfect Love" in code.
+
+Everything is vector (SVG) except the crucifix photo (assets/crucifix.png).
+Text is converted to outlines with EB Garamond (OFL), so the SVG and the PDF
+do not depend on installed fonts.
+
+Usage:
+  uv run build_cover.py [--trim-w 6] [--trim-h 9] [--bleed 0.125] [--dpi 300] [--out out]
+
+Outputs (in --out):
+  front-cover.svg        source, trim + bleed, 1 user unit = 1 px at --dpi
+  front-cover.png        raster, RGB, --dpi, with bleed
+  front-cover.pdf        art raster at --dpi with the text as vector outlines on top
+  front-cover-guides.png same PNG with trim (red) and safe-zone (cyan) lines, for checks
+  deboss-closeup.png     100 % crop of the cord and a sign
+
+Full wrap later: build_front() returns the SVG group for the front panel in
+panel coordinates. A wrap builder would call it with x offset
+= bleed + trim_w + spine_w, where spine_w = pages * paper_thickness
+(e.g. KDP white paper 0.002252 in/page, cream 0.0025 in/page), and add the back
+and spine groups.
+"""
+import argparse, base64, io, math, pathlib, sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+FONTS = HERE.parent.parent / "fonts"
+FONT_REG = FONTS / "EBGaramond-Regular.ttf"
+FONT_ITA = FONTS / "EBGaramond-Italic.ttf"
+
+CLOTH = "#4b2029"        # muted deep burgundy
+CLOTH_DARK = "#3a1520"   # bottom band
+CREAM = "#efe3cf"
+
+# ---------------------------------------------------------------- text to paths
+_fonts = {}
+
+
+def _font(path):
+    if path not in _fonts:
+        import uharfbuzz as hb
+        from fontTools.ttLib import TTFont
+        blob = hb.Blob.from_file_path(str(path))
+        _fonts[path] = (hb.Font(hb.Face(blob)), TTFont(str(path)))
+    return _fonts[path]
+
+
+def text_path(s, font_path, size, cx, baseline, tracking=0.0):
+    """Return (svg path d, width) for s centered on cx, kerned by HarfBuzz."""
+    import uharfbuzz as hb
+    from fontTools.pens.svgPathPen import SVGPathPen
+    from fontTools.pens.transformPen import TransformPen
+    hbfont, tt = _font(font_path)
+    upem = tt["head"].unitsPerEm
+    buf = hb.Buffer(); buf.add_str(s); buf.guess_segment_properties()
+    hb.shape(hbfont, buf, {"kern": True, "liga": True})
+    gs = tt.getGlyphSet(); order = tt.getGlyphOrder()
+    k = size / upem; track = tracking * size
+    adv = [p.x_advance * k + track for p in buf.glyph_positions]
+    width = sum(adv) - track
+    x = cx - width / 2
+    pen = SVGPathPen(gs)
+    for info, pos, a in zip(buf.glyph_infos, buf.glyph_positions, adv):
+        tp = TransformPen(pen, (k, 0, 0, -k, x + pos.x_offset * k, baseline - pos.y_offset * k))
+        gs[order[info.codepoint]].draw(tp)
+        x += a
+    return pen.getCommands(), width
+
+# ---------------------------------------------------------------- deboss shapes
+
+
+def rope_arc(cx, cy, r, a0, a1, w):
+    """Twisted cord along a circle arc (degrees, 0 = right, clockwise in SVG):
+    slanted strand ellipses side by side give the twist."""
+    out = []
+    step = w * 0.62
+    n = max(2, int(abs(math.radians(a1 - a0)) * r / step))
+    for i in range(n + 1):
+        a = math.radians(a0 + (a1 - a0) * i / n)
+        x, y = cx + r * math.cos(a), cy + r * math.sin(a)
+        ang = math.degrees(a) + 90 + 38  # tangent + slant
+        out.append(f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{w*0.62:.1f}" ry="{w*0.30:.1f}" '
+                   f'transform="rotate({ang:.1f} {x:.1f} {y:.1f})"/>')
+    return "\n".join(out)
+
+
+def knot(cx, cy, r, ang_deg, w):
+    """A reef-like knot centered at the circle point at ang_deg, drawn across the cord."""
+    a = math.radians(ang_deg)
+    x, y = cx + r * math.cos(a), cy + r * math.sin(a)
+    rot = ang_deg + 90
+    s = w
+    return (f'<g transform="translate({x:.1f} {y:.1f}) rotate({rot:.1f})">'
+            f'<ellipse cx="{-0.55*s:.1f}" cy="0" rx="{1.05*s:.1f}" ry="{0.95*s:.1f}" fill="none" stroke-width="{0.55*s:.1f}"/>'
+            f'<ellipse cx="{0.55*s:.1f}" cy="0" rx="{1.05*s:.1f}" ry="{0.95*s:.1f}" fill="none" stroke-width="{0.55*s:.1f}"/>'
+            f'<ellipse cx="0" cy="0" rx="{0.55*s:.1f}" ry="{1.25*s:.1f}" stroke="none"/>'
+            f'</g>')
+
+
+def icon_book(x, y, s, sw):
+    return (f'<g transform="translate({x} {y}) scale({s})" fill="none" stroke-width="{sw/s:.3f}" stroke-linejoin="round">'
+            '<path d="M0,-34 C-14,-42 -40,-42 -56,-36 L-56,30 C-40,24 -14,24 0,32 Z"/>'
+            '<path d="M0,-34 C14,-42 40,-42 56,-36 L56,30 C40,24 14,24 0,32 Z"/>'
+            '<path d="M-60,-28 L-60,38 C-40,32 -14,32 0,40 C14,32 40,32 60,38 L60,-28"/>'
+            '<path d="M-46,-22 C-34,-26 -18,-26 -8,-21 M-46,-10 C-34,-14 -18,-14 -8,-9 M-46,2 C-34,-2 -18,-2 -8,3 '
+            'M46,-22 C34,-26 18,-26 8,-21 M46,-10 C34,-14 18,-14 8,-9 M46,2 C34,-2 18,-2 8,3"/></g>')
+
+
+def icon_scales(x, y, s, sw):
+    return (f'<g transform="translate({x} {y}) scale({s})" fill="none" stroke-width="{sw/s:.3f}" stroke-linejoin="round" stroke-linecap="round">'
+            '<path d="M0,-46 L0,40 M-22,42 L22,42 M-12,34 L12,34 M-52,-30 L52,-30"/>'
+            '<circle cx="0" cy="-50" r="5"/>'
+            '<path d="M-48,-30 L-64,4 M-48,-30 L-32,4 M48,-30 L32,4 M48,-30 L64,4"/>'
+            '<path d="M-68,4 L-28,4 C-30,18 -66,18 -68,4 Z M28,4 L68,4 C66,18 30,18 28,4 Z"/></g>')
+
+
+def icon_hand_heart(x, y, s, sw):
+    return (f'<g transform="translate({x} {y}) scale({s})" fill="none" stroke-width="{sw/s:.3f}" stroke-linejoin="round" stroke-linecap="round">'
+            '<path d="M0,-6 C-26,-22 -30,-44 -16,-52 C-8,-56 -2,-52 0,-44 C2,-52 8,-56 16,-52 C30,-44 26,-22 0,-6 Z"/>'
+            '<path d="M-64,26 L-40,8 C-30,2 -18,4 -6,10 L18,12 C26,12 26,22 18,22 L-4,22 '
+            'M18,18 L46,4 C54,0 60,8 54,14 L26,36 C18,42 8,44 -2,42 L-40,38 L-54,46"/></g>')
+
+
+def icon_chalice(x, y, s, sw):
+    return (f'<g transform="translate({x} {y}) scale({s})" fill="none" stroke-width="{sw/s:.3f}" stroke-linejoin="round" stroke-linecap="round">'
+            '<path d="M-32,-46 L32,-46 C32,-14 18,4 0,6 C-18,4 -32,-14 -32,-46 Z"/>'
+            '<ellipse cx="0" cy="-46" rx="32" ry="6"/>'
+            '<path d="M-6,6 L-4,30 L4,30 L6,6 M-8,18 L8,18"/>'
+            '<path d="M-4,30 C-10,38 -24,40 -28,48 L28,48 C24,40 10,38 4,30"/></g>')
+
+# ---------------------------------------------------------------- the front panel
+
+
+def build_front(o, px, ox=0.0, text=True, art=True):
+    """SVG group of the front panel. o = options, px = pixels per inch,
+    ox = x offset of the panel's left bleed edge (for a future full wrap)."""
+    b = o.bleed * px
+    W, H = o.trim_w * px, o.trim_h * px
+    cx = ox + b + W / 2
+
+    def Y(f):  # fraction of the trim height -> y
+        return b + f * H
+
+    u = H / 1264.0  # reference image units (the AI draft is 848 x 1264)
+    parts = []
+    if art:
+        parts.append(f'<rect x="{ox}" y="0" width="{W+2*b}" height="{H+2*b}" fill="{CLOTH}"/>')
+        parts.append(f'<rect x="{ox}" y="0" width="{W+2*b}" height="{H+2*b}" filter="url(#cloth)"/>')
+        # vignette
+        parts.append(f'<rect x="{ox}" y="0" width="{W+2*b}" height="{H+2*b}" fill="url(#vign)"/>')
+        # bottom band
+        band_top = Y(1166 / 1264)
+        parts.append(f'<rect x="{ox}" y="{band_top:.1f}" width="{W+2*b}" height="{H+2*b-band_top:.1f}" fill="{CLOTH_DARK}" opacity="0.78"/>')
+        parts.append(f'<rect x="{ox}" y="{band_top:.1f}" width="{W+2*b}" height="{1.2*u:.1f}" fill="#000" opacity="0.25"/>')
+
+        # deboss: cord circle with knots and four signs
+        ccx, ccy, r = cx, Y(608 / 1264), 270 * u
+        w = 14 * u
+        g = []
+        for a0, a1 in [(-122, -58), (-28, 28), (58, 122), (152, 208)]:
+            g.append(rope_arc(ccx, ccy, r, a0, a1, w))
+        for ang in (-90, 0, 90, 180):
+            g.append(knot(ccx, ccy, r, ang, w))
+        sw = 3.2 * u
+        isz = 0.95 * u
+        g.append(icon_book(ccx + r * math.cos(math.radians(-137)), ccy + r * math.sin(math.radians(-137)), isz, sw))
+        g.append(icon_scales(ccx + r * math.cos(math.radians(-43)), ccy + r * math.sin(math.radians(-43)), isz, sw))
+        g.append(icon_hand_heart(ccx + r * math.cos(math.radians(137)), ccy + r * math.sin(math.radians(137)), isz, sw))
+        g.append(icon_chalice(ccx + r * math.cos(math.radians(43)), ccy + r * math.sin(math.radians(43)), isz, sw))
+        parts.append(f'<g fill="{CLOTH}" stroke="{CLOTH}" filter="url(#deboss)">' + "\n".join(g) + '</g>')
+
+        # crucifix (the only raster)
+        ch = 400 * u
+        cw = ch * o.cru_w / o.cru_h
+        cy0 = Y(418 / 1264)
+        parts.append(f'<image href="{o.cru_href}" x="{cx-cw/2:.1f}" y="{cy0:.1f}" width="{cw:.1f}" height="{ch:.1f}" '
+                     f'filter="url(#drop)" preserveAspectRatio="xMidYMid meet"/>')
+    if text:
+        t = []
+        d, _ = text_path("WHAT IS LOVE?", FONT_REG, 88 * u, cx, Y(160 / 1264), 0.02); t.append(d)
+        d, _ = text_path("God’s Perfect Love", FONT_REG, 57 * u, cx, Y(226 / 1264)); t.append(d)
+        d, _ = text_path("True love leads to life. False love leads to death.", FONT_ITA, 37 * u, cx, Y(1004 / 1264)); t.append(d)
+        d, _ = text_path("Do you know the difference?", FONT_REG, 40 * u, cx, Y(1050 / 1264)); t.append(d)
+        d, _ = text_path("ADVANCE READER’S COPY", FONT_REG, 21 * u, cx, Y(1219 / 1264), 0.16); t.append(d)
+        parts.append(f'<g fill="{CREAM}" stroke="{CREAM}" stroke-width="{0.5*u:.2f}" filter="url(#textdepth)"><path d="{" ".join(t)}"/></g>')
+    return "\n".join(parts)
+
+
+def defs(px):
+    u = px / 300.0
+    return f'''<defs>
+<filter id="cloth" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency="{0.55/u:.3f} {0.03/u:.3f}" numOctaves="2" seed="3" result="warp"/>
+  <feTurbulence type="fractalNoise" baseFrequency="{0.03/u:.3f} {0.55/u:.3f}" numOctaves="2" seed="7" result="weft"/>
+  <feTurbulence type="fractalNoise" baseFrequency="{0.004/u:.4f}" numOctaves="3" seed="11" result="mottle"/>
+  <feComposite in="warp" in2="weft" operator="arithmetic" k2="0.5" k3="0.5" result="weave"/>
+  <feComposite in="weave" in2="mottle" operator="arithmetic" k2="0.9" k3="0.18" k4="-0.04" result="n"/>
+  <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 0.92  0 0 0 0 0.92  0.7 0 0 0 -0.34" result="hi"/>
+  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.7 0 0 0 0.36" result="lo"/>
+  <feMerge><feMergeNode in="lo"/><feMergeNode in="hi"/></feMerge>
+</filter>
+<radialGradient id="vign" cx="50%" cy="46%" r="72%">
+  <stop offset="0.55" stop-color="#000" stop-opacity="0"/>
+  <stop offset="1" stop-color="#000" stop-opacity="0.32"/>
+</radialGradient>
+<filter id="deboss" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+  <!-- pressed floor: a little darker than the cloth, keeps the cloth texture showing through -->
+  <feFlood flood-color="#000" flood-opacity="0.16" result="dk"/>
+  <feComposite in="dk" in2="SourceAlpha" operator="in" result="floor"/>
+  <!-- inner shadow on the upper inside edge -->
+  <feGaussianBlur in="SourceAlpha" stdDeviation="{2.2*u:.2f}" result="b"/>
+  <feOffset in="b" dx="0" dy="{2.6*u:.2f}" result="bo"/>
+  <feComposite in="SourceAlpha" in2="bo" operator="out" result="rim"/>
+  <feFlood flood-color="#12040a" flood-opacity="0.85"/>
+  <feComposite in2="rim" operator="in" result="innershadow"/>
+  <!-- light lower outside edge -->
+  <feOffset in="SourceAlpha" dx="0" dy="{1.6*u:.2f}" result="down"/>
+  <feComposite in="down" in2="SourceAlpha" operator="out" result="lip"/>
+  <feGaussianBlur in="lip" stdDeviation="{0.8*u:.2f}" result="lipb"/>
+  <feFlood flood-color="#e0aab4" flood-opacity="0.42"/>
+  <feComposite in2="lipb" operator="in" result="hilite"/>
+  <!-- faint dark upper outside edge (the cloth folding into the press) -->
+  <feOffset in="SourceAlpha" dx="0" dy="{-1.2*u:.2f}" result="up"/>
+  <feComposite in="up" in2="SourceAlpha" operator="out" result="toplip"/>
+  <feGaussianBlur in="toplip" stdDeviation="{0.8*u:.2f}" result="toplipb"/>
+  <feFlood flood-color="#000" flood-opacity="0.25"/>
+  <feComposite in2="toplipb" operator="in" result="topshade"/>
+  <feMerge><feMergeNode in="floor"/><feMergeNode in="innershadow"/><feMergeNode in="hilite"/><feMergeNode in="topshade"/></feMerge>
+</filter>
+<filter id="drop" x="-20%" y="-10%" width="140%" height="125%" color-interpolation-filters="sRGB">
+  <feGaussianBlur in="SourceAlpha" stdDeviation="{9*u:.1f}"/>
+  <feOffset dx="{4*u:.1f}" dy="{10*u:.1f}" result="s"/>
+  <feFlood flood-color="#0d0206" flood-opacity="0.70"/>
+  <feComposite in2="s" operator="in" result="sh"/>
+  <feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+<filter id="textdepth" x="-5%" y="-30%" width="110%" height="160%" color-interpolation-filters="sRGB">
+  <feGaussianBlur in="SourceAlpha" stdDeviation="{1.2*u:.2f}"/>
+  <feOffset dx="0" dy="{1.4*u:.2f}" result="s"/>
+  <feFlood flood-color="#120308" flood-opacity="0.55"/>
+  <feComposite in2="s" operator="in" result="sh"/>
+  <feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+</defs>'''
+
+
+def svg_doc(o, px, body, with_defs=True):
+    Wb, Hb = (o.trim_w + 2 * o.bleed) * px, (o.trim_h + 2 * o.bleed) * px
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
+            f'width="{Wb:.0f}" height="{Hb:.0f}" viewBox="0 0 {Wb:.1f} {Hb:.1f}">\n'
+            + (defs(px) if with_defs else "") + "\n" + body + "\n</svg>\n")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--trim-w", type=float, default=6.0, help="trim width, inches (default 6)")
+    ap.add_argument("--trim-h", type=float, default=9.0, help="trim height, inches (default 9)")
+    ap.add_argument("--bleed", type=float, default=0.125, help="bleed on every side, inches (default 0.125)")
+    ap.add_argument("--safe", type=float, default=0.25, help="safe zone inside trim, inches (default 0.25)")
+    ap.add_argument("--dpi", type=int, default=300, help="raster resolution (default 300)")
+    ap.add_argument("--crucifix", default=str(HERE / "assets/crucifix.png"))
+    ap.add_argument("--out", default=str(HERE / "out"))
+    o = ap.parse_args()
+    from PIL import Image, ImageDraw
+    import resvg_py
+
+    out = pathlib.Path(o.out); out.mkdir(parents=True, exist_ok=True)
+    px = o.dpi
+    cru = pathlib.Path(o.crucifix).resolve()
+    o.cru_w, o.cru_h = Image.open(cru).size
+    o.cru_href = "../assets/crucifix.png" if cru == (HERE / "assets/crucifix.png") else cru.as_uri()
+
+    full = svg_doc(o, px, build_front(o, px))
+    (out / "front-cover.svg").write_text(full)
+
+    def render(svg):
+        # embed the image as a data URI for the renderer (the saved SVG keeps the file link)
+        data = "data:image/png;base64," + base64.b64encode(cru.read_bytes()).decode()
+        svg = svg.replace(f'href="{o.cru_href}"', f'href="{data}"')
+        return Image.open(io.BytesIO(bytes(resvg_py.svg_to_bytes(svg_string=svg, skip_system_fonts=True))))
+
+    img = render(full).convert("RGB")
+    img.save(out / "front-cover.png", dpi=(px, px))
+
+    # guides copy
+    g = img.copy(); d = ImageDraw.Draw(g)
+    b, s = o.bleed * px, (o.bleed + o.safe) * px
+    Wb, Hb = img.size
+    d.rectangle([b, b, Wb - b, Hb - b], outline=(255, 0, 0), width=2)
+    d.rectangle([s, s, Wb - s, Hb - s], outline=(0, 220, 255), width=2)
+    g.save(out / "front-cover-guides.png")
+
+    # deboss close-up (100 %): the book sign and the top-left cord
+    u = o.trim_h * px / 1264
+    cx, cy = Wb / 2, b + 608 * u
+    r = 270 * u
+    bx, by = cx + r * math.cos(math.radians(-137)), cy + r * math.sin(math.radians(-137))
+    img.crop((int(bx - 90 * u), int(by - 70 * u), int(bx + 150 * u), int(by + 40 * u))).save(out / "deboss-closeup.png")
+
+    # PDF: art layer raster + vector text outlines on top, page = trim + bleed
+    art = render(svg_doc(o, px, build_front(o, px, text=False))).convert("RGB")
+    buf = io.BytesIO(); art.save(buf, "PDF", resolution=px, quality=95, subsampling=0); buf.seek(0)
+    import cairosvg
+    from pypdf import PdfReader, PdfWriter, Transformation
+    tsvg = svg_doc(o, px, build_front(o, px, art=False)).replace(' filter="url(#textdepth)"', "")
+    tpdf = io.BytesIO(cairosvg.svg2pdf(bytestring=tsvg.encode(), dpi=px)); tpdf.seek(0)
+    w = PdfWriter(clone_from=buf)
+    base = w.pages[0]
+    top = PdfReader(tpdf).pages[0]
+    sx = float(base.mediabox.width) / float(top.mediabox.width)
+    base.merge_transformed_page(top, Transformation().scale(sx, sx))
+    w.add_metadata({"/Title": "What Is Love? God's Perfect Love - front cover", "/Author": "Patrick Steil"})
+    with open(out / "front-cover.pdf", "wb") as f:
+        w.write(f)
+    print(f"done: {img.size[0]}x{img.size[1]} px at {px} dpi -> {out}")
+
+
+if __name__ == "__main__":
+    main()
