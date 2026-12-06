@@ -12,7 +12,8 @@ The cover from the approved AI draft (`../v6-drafts/gemini-f2j.png`, `gemini-f2k
 ## How it is built
 
 1. The cloth is an SVG `feTurbulence` weave on `#4b2029`. It is all code.
-2. The cord, the knots and the four signs are vector shapes with one SVG filter (`#deboss`): a darker floor, an inner shadow on the upper inside edge, and a light lower edge.
+2. The four signs are vector shapes with one SVG filter (`#deboss`): a darker floor, an inner shadow on the upper inside edge, and a light lower edge.
+3. The rope ring (twisted rope, four figure-eight knots) is Gemini line art (`gen_crucifix.py --rope`, `assets/rope-raw2.png`). `rope_mask.py assets/rope-raw2.png assets/rope-mask.png --gap 18 --erode 2` turns it into a 4K alpha mask and clears the diagonals for the signs. The same `#deboss` filter presses it into the cloth. Use `--rope ''` for the old vector cord.
 3. The crucifix is the only raster element. It has a soft drop shadow filter.
 4. The font is EB Garamond Regular and Italic (SIL Open Font License), from `../../fonts/`. The script converts the text to outlines with HarfBuzz kerning, so no font install is needed.
 5. The cover has no author name.

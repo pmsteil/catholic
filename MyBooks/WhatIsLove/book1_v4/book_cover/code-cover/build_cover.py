@@ -158,12 +158,17 @@ def build_front(o, px, ox=0.0, text=True, art=True):
 
         # deboss: cord circle with knots and four signs
         ccx, ccy, r = cx, Y(608 / 1264), 270 * u
-        w = 14 * u
         g = []
-        for a0, a1 in [(-122, -58), (-28, 28), (58, 122), (152, 208)]:
-            g.append(rope_arc(ccx, ccy, r, a0, a1, w))
-        for ang in (-90, 0, 90, 180):
-            g.append(knot(ccx, ccy, r, ang, w))
+        # rope ring: Gemini line art turned into an alpha mask (rope_mask.py), same deboss filter
+        if o.rope_href:
+            side = o.rope_scale * r / o.rope_rfrac
+            g.append(f'<image href="{o.rope_href}" x="{ccx-side/2:.1f}" y="{ccy-side/2:.1f}" width="{side:.1f}" height="{side:.1f}"/>')
+        else:  # fallback: simple vector cord
+            w = 14 * u
+            for a0, a1 in [(-122, -58), (-28, 28), (58, 122), (152, 208)]:
+                g.append(rope_arc(ccx, ccy, r, a0, a1, w))
+            for ang in (-90, 0, 90, 180):
+                g.append(knot(ccx, ccy, r, ang, w))
         sw = 3.2 * u
         isz = 0.95 * u
         g.append(icon_book(ccx + r * math.cos(math.radians(-137)), ccy + r * math.sin(math.radians(-137)), isz, sw))
@@ -262,6 +267,9 @@ def main():
     ap.add_argument("--safe", type=float, default=0.25, help="safe zone inside trim, inches (default 0.25)")
     ap.add_argument("--dpi", type=int, default=300, help="raster resolution (default 300)")
     ap.add_argument("--crucifix", default=str(HERE / "assets/crucifix.png"))
+    ap.add_argument("--rope", default=str(HERE / "assets/rope-mask.png"), help="rope ring alpha mask ('' = vector cord)")
+    ap.add_argument("--rope-rfrac", type=float, default=0.4374, help="rope centerline radius / mask width (printed by rope_mask.py)")
+    ap.add_argument("--rope-scale", type=float, default=1.0, help="rope ring radius as a fraction of the sign circle (default 1.0)")
     ap.add_argument("--out", default=str(HERE / "out"))
     o = ap.parse_args()
     from PIL import Image, ImageDraw
@@ -273,6 +281,10 @@ def main():
     o.cru_w, o.cru_h = Image.open(cru).size
     o.cru_href = "../assets/crucifix.png" if cru == (HERE / "assets/crucifix.png") else cru.as_uri()
 
+    o.rope_rfrac = o.rope_rfrac
+    o.rope_href = "../assets/rope-mask.png" if o.rope else ""
+    rope = pathlib.Path(o.rope).resolve() if o.rope else None
+
     full = svg_doc(o, px, build_front(o, px))
     (out / "front-cover.svg").write_text(full)
 
@@ -280,6 +292,8 @@ def main():
         # embed the image as a data URI for the renderer (the saved SVG keeps the file link)
         data = "data:image/png;base64," + base64.b64encode(cru.read_bytes()).decode()
         svg = svg.replace(f'href="{o.cru_href}"', f'href="{data}"')
+        if rope:
+            svg = svg.replace(f'href="{o.rope_href}"', 'href="data:image/png;base64,' + base64.b64encode(rope.read_bytes()).decode() + '"')
         return Image.open(io.BytesIO(bytes(resvg_py.svg_to_bytes(svg_string=svg, skip_system_fonts=True))))
 
     img = render(full).convert("RGB")
