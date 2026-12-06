@@ -34,6 +34,7 @@ FONT_ITA = FONTS / "EBGaramond-Italic.ttf"
 CLOTH = "#4b2029"        # muted deep burgundy
 CLOTH_DARK = "#3a1520"   # bottom band
 CREAM = "#efe3cf"
+LABEL = "#6f454b"         # dusty rose-brown, low contrast on the band
 
 # ---------------------------------------------------------------- text to paths
 _fonts = {}
@@ -189,8 +190,10 @@ def build_front(o, px, ox=0.0, text=True, art=True):
         d, _ = text_path("God’s Perfect Love", FONT_REG, 57 * u, cx, Y(226 / 1264)); t.append(d)
         d, _ = text_path("True love leads to life. False love leads to death.", FONT_ITA, 37 * u, cx, Y(1004 / 1264)); t.append(d)
         d, _ = text_path("Discover the difference.", FONT_REG, 40 * u, cx, Y(1050 / 1264)); t.append(d)
-        d, _ = text_path("ADVANCE READER’S COPY", FONT_REG, 15 * u, cx, Y(1229 / 1264), 0.16); t.append(d)
         parts.append(f'<g fill="{CREAM}" stroke="{CREAM}" stroke-width="{0.5*u:.2f}" filter="url(#textdepth)"><path d="{" ".join(t)}"/></g>')
+        # label: low contrast, only a little lighter than the band, so it does not draw the eye
+        d, _ = text_path("ADVANCE READER COPY", FONT_REG, 15 * u, cx, Y(1229 / 1264), 0.16)
+        parts.append(f'<g fill="{LABEL}" stroke="{LABEL}" stroke-width="{0.3*u:.2f}"><path d="{d}"/></g>')
     return "\n".join(parts)
 
 
@@ -267,7 +270,7 @@ def main():
     ap.add_argument("--safe", type=float, default=0.25, help="safe zone inside trim, inches (default 0.25)")
     ap.add_argument("--dpi", type=int, default=300, help="raster resolution (default 300)")
     ap.add_argument("--crucifix", default=str(HERE / "assets/crucifix.png"))
-    ap.add_argument("--rope", default=str(HERE / "assets/rope-mask2.png"), help="rope ring alpha mask (rope_draw.py) ('' = vector cord)")
+    ap.add_argument("--rope", default=str(HERE / "assets/rope-mask3.png"), help="rope ring alpha mask (rope_draw.py) ('' = vector cord)")
     ap.add_argument("--rope-rfrac", type=float, default=0.42, help="rope centerline radius / mask width (printed by rope_mask.py)")
     ap.add_argument("--rope-scale", type=float, default=1.0, help="rope ring radius as a fraction of the sign circle (default 1.0)")
     ap.add_argument("--out", default=str(HERE / "out"))
@@ -282,7 +285,7 @@ def main():
     o.cru_href = "../assets/crucifix.png" if cru == (HERE / "assets/crucifix.png") else cru.as_uri()
 
     o.rope_rfrac = o.rope_rfrac
-    o.rope_href = "../assets/rope-mask2.png" if o.rope else ""
+    o.rope_href = "../assets/rope-mask3.png" if o.rope else ""
     rope = pathlib.Path(o.rope).resolve() if o.rope else None
 
     full = svg_doc(o, px, build_front(o, px))

@@ -13,7 +13,7 @@ The cover from the approved AI draft (`../v6-drafts/gemini-f2j.png`, `gemini-f2k
 
 1. The cloth is an SVG `feTurbulence` weave on `#4b2029`. It is all code.
 2. The four signs are vector shapes with one SVG filter (`#deboss`): a darker floor, an inner shadow on the upper inside edge, and a light lower edge.
-3. The rope ring is drawn in code by `rope_draw.py` (writes `assets/rope-mask2.png`): one thin twisted rope (about 2x the sign stroke) on one circle, small figure-eight knots at top, bottom, left and right, and gaps only on the diagonals for the signs. The same `#deboss` filter presses it into the cloth. The older Gemini mask (`rope_mask.py`, `assets/rope-mask.png`) still works with `--rope assets/rope-mask.png --rope-rfrac 0.4374`. Use `--rope ''` for the old vector cord.
+3. The rope ring is drawn in code by `rope_draw.py` (writes `assets/rope-mask3.png`): one twisted rope (about 3x the sign stroke) on one circle, interlaced carrick-like knots (two loops woven over and under the ring) at top, bottom, left and right, and gaps only on the diagonals for the signs. The same `#deboss` filter presses it into the cloth. The older Gemini mask (`rope_mask.py`, `assets/rope-mask.png`) still works with `--rope assets/rope-mask.png --rope-rfrac 0.4374`. Use `--rope ''` for the old vector cord.
 3. The crucifix is the only raster element. It has a soft drop shadow filter.
 4. The font is EB Garamond Regular and Italic (SIL Open Font License), from `../../fonts/`. The script converts the text to outlines with HarfBuzz kerning, so no font install is needed.
 5. The cover has no author name.
