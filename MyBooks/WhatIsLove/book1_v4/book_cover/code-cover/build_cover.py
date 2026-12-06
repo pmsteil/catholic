@@ -17,6 +17,8 @@ Outputs (in --out):
   front-cover.pdf        art raster at --dpi with the text as vector outlines on top
   front-cover-guides.png same PNG with trim (red) and safe-zone (cyan) lines, for checks
   deboss-closeup.png     100 % crop of the cord and a sign
+  cloth-<name>.png       with --cloth NAME only (four-threads, hidden-definition, tightens,
+                         frayed, light, linen): the same cover on a variant cloth; nothing else is written
 
 Full wrap later: build_front() returns the SVG group for the front panel in
 panel coordinates. A wrap builder would call it with x offset
@@ -148,8 +150,12 @@ def build_front(o, px, ox=0.0, text=True, art=True):
     u = H / 1264.0  # reference image units (the AI draft is 848 x 1264)
     parts = []
     if art:
-        parts.append(f'<rect x="{ox}" y="0" width="{W+2*b}" height="{H+2*b}" fill="{CLOTH}"/>')
-        parts.append(f'<rect x="{ox}" y="0" width="{W+2*b}" height="{H+2*b}" filter="url(#cloth)"/>')
+        if o.cloth:
+            parts.append(variant_defs(px, W, H, b, ox))
+            parts += cloth_layer(o, px, ox, W, H, b, Y, u)
+        else:
+            parts.append(f'<rect x="{ox}" y="0" width="{W+2*b}" height="{H+2*b}" fill="{CLOTH}"/>')
+            parts.append(f'<rect x="{ox}" y="0" width="{W+2*b}" height="{H+2*b}" filter="url(#cloth)"/>')
         # vignette
         parts.append(f'<rect x="{ox}" y="0" width="{W+2*b}" height="{H+2*b}" fill="url(#vign)"/>')
         # bottom band
@@ -197,19 +203,130 @@ def build_front(o, px, ox=0.0, text=True, art=True):
     return "\n".join(parts)
 
 
-def defs(px):
-    u = px / 300.0
-    return f'''<defs>
-<filter id="cloth" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-  <feTurbulence type="fractalNoise" baseFrequency="{0.55/u:.3f} {0.03/u:.3f}" numOctaves="2" seed="3" result="warp"/>
-  <feTurbulence type="fractalNoise" baseFrequency="{0.03/u:.3f} {0.55/u:.3f}" numOctaves="2" seed="7" result="weft"/>
+def cloth_filter(fid, u, f=1.0, c=1.0):
+    """The woven cloth texture. f scales the thread frequency (2 = threads half as wide), c the contrast."""
+    return f'''<filter id="{fid}" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency="{0.55*f/u:.3f} {0.03*f/u:.3f}" numOctaves="2" seed="3" result="warp"/>
+  <feTurbulence type="fractalNoise" baseFrequency="{0.03*f/u:.3f} {0.55*f/u:.3f}" numOctaves="2" seed="7" result="weft"/>
   <feTurbulence type="fractalNoise" baseFrequency="{0.004/u:.4f}" numOctaves="3" seed="11" result="mottle"/>
   <feComposite in="warp" in2="weft" operator="arithmetic" k2="0.5" k3="0.5" result="weave"/>
   <feComposite in="weave" in2="mottle" operator="arithmetic" k2="0.9" k3="0.18" k4="-0.04" result="n"/>
-  <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 0.92  0 0 0 0 0.92  0.7 0 0 0 -0.34" result="hi"/>
-  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.7 0 0 0 0.36" result="lo"/>
+  <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 0.92  0 0 0 0 0.92  {0.7*c:.3f} 0 0 0 {-0.34*c:.3f}" result="hi"/>
+  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  {-0.7*c:.3f} 0 0 0 {0.36*c:.3f}" result="lo"/>
   <feMerge><feMergeNode in="lo"/><feMergeNode in="hi"/></feMerge>
-</filter>
+</filter>'''
+
+
+DEFINITION = ("God\u2019s Perfect Love is the sacred gift of covenant which binds truth, justice, "
+              "mercy and sacrifice into life-giving communion.")
+CLOTHS = ["four-threads", "hidden-definition", "tightens", "frayed", "light", "linen"]
+
+
+def cloth_layer(o, px, ox, W, H, b, Y, u):
+    """The cloth: base (default) or one of the CLOTHS variants. Everything else on the cover is the same."""
+    import random
+    full = f'x="{ox}" y="0" width="{W+2*b}" height="{H+2*b}"'
+    v = o.cloth
+    p = [f'<rect {full} fill="{CLOTH}"/>']
+    if v == "linen":
+        p.append(f'<rect {full} filter="url(#cloth_linen)"/>')
+    elif v == "tightens":
+        # coarse, loose weave everywhere; finer, denser weave fades in toward the crucifix (Col 1:17)
+        p.append(f'<rect {full} filter="url(#cloth_coarse)"/>')
+        p.append(f'<rect {full} filter="url(#cloth_fine)" mask="url(#tightmask)"/>')
+        p.append(f'<rect {full} fill="#000" opacity="0.10" mask="url(#loosemask)"/>')
+    else:
+        p.append(f'<rect {full} filter="url(#cloth)"/>')
+    if v == "four-threads":
+        # warp and weft threads in four burgundy tones (truth, justice, mercy, sacrifice), one cloth
+        p.append(f'<rect {full} fill="url(#threads_v)" opacity="0.20"/>')
+        p.append(f'<rect {full} fill="url(#threads_h)" opacity="0.16"/>')
+    elif v == "hidden-definition":
+        # the definition woven in, far below a glance; kept out of the title and the hook lines
+        size = 15 * u
+        lines = []
+        y, i = Y(18 / 1264), 0
+        while y < Y(1180 / 1264):
+            yr = (y - b) / H * 1264
+            if not (95 < yr < 250 or 960 < yr < 1070):
+                shift = ((i * 0.37) % 1.0) * 900 * u
+                for k in range(-1, 3):
+                    d, wd = text_path(DEFINITION + "  ", FONT_ITA, size, 0, y)
+                    lines.append(f'<path transform="translate({ox + k*wd - shift + W/2:.1f} 0)" d="{d}"/>')
+                i += 1
+            y += 30 * u
+        p.append(f'<g fill="#e8c4c8" opacity="0.085">' + "".join(lines) + '</g>')
+    elif v == "light":
+        cx, cy = ox + b + W / 2, Y(560 / 1264)
+        p.append(f'<ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="{0.62*W:.1f}" ry="{0.55*H:.1f}" fill="url(#glow)"/>')
+        p.append(f'<rect {full} fill="url(#corners)"/>')
+    elif v == "frayed":
+        # loose and fraying threads only in the outer band (bleed + part of the margin), center whole
+        rnd = random.Random(5)
+        band = b + 0.20 * px
+        th = []
+        for _ in range(1100):
+            side = rnd.choice("lrtb")
+            along = rnd.uniform(0, (H if side in "lr" else W) + 2 * b)
+            depth = band * rnd.random() ** 2.2
+            ln = rnd.uniform(16, 60) * u
+            ang = rnd.uniform(-35, 35)
+            tone = rnd.choice(["#7a3a46", "#6a2c38", "#2a0c12", "#8a4a54"])
+            sw = rnd.uniform(0.6, 1.1) * u
+            if side == "l": x, y, a = ox + depth, along, ang
+            elif side == "r": x, y, a = ox + W + 2 * b - depth, along, 180 + ang
+            elif side == "t": x, y, a = ox + along, depth, 90 + ang
+            else: x, y, a = ox + along, H + 2 * b - depth, -90 + ang
+            # a loose thread: a short wavy polyline that leaves the edge and curls
+            r = math.radians(a)
+            pts, cx_, cy_ = [], x, y
+            nseg = 6
+            for j in range(nseg + 1):
+                pts.append(f"{cx_:.1f},{cy_:.1f}")
+                r += rnd.uniform(-0.45, 0.45)
+                cx_ += ln / nseg * math.cos(r); cy_ += ln / nseg * math.sin(r)
+            op = rnd.uniform(0.25, 0.55) * (1 - depth / band)
+            th.append(f'<polyline points="{" ".join(pts)}" stroke="{tone}" stroke-width="{sw:.2f}" '
+                      f'opacity="{op:.2f}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
+        p.append(f'<rect {full} fill="url(#edgewear)"/>')
+        p.append("<g>" + "".join(th) + "</g>")
+    return p
+
+
+def variant_defs(px, W, H, b, ox):
+    u = px / 300.0
+    t = 3.0 * u  # thread width
+    tones = ["#5a2531", "#43161f", "#552a2f", "#4a1a2c"]
+    sv = "".join(f'<rect x="{i*t:.2f}" y="0" width="{t:.2f}" height="{4*t:.2f}" fill="{c}"/>' for i, c in enumerate(tones))
+    sh = "".join(f'<rect x="0" y="{i*t:.2f}" width="{4*t:.2f}" height="{t:.2f}" fill="{c}"/>' for i, c in enumerate(tones[1:] + tones[:1]))
+    cy = (b + H * 560 / 1264) / (H + 2 * b)
+    return f'''<defs>
+<pattern id="threads_v" width="{4*t:.2f}" height="{4*t:.2f}" patternUnits="userSpaceOnUse">{sv}</pattern>
+<pattern id="threads_h" width="{4*t:.2f}" height="{4*t:.2f}" patternUnits="userSpaceOnUse">{sh}</pattern>
+<radialGradient id="tightg" cx="50%" cy="{cy*100:.1f}%" r="62%">
+  <stop offset="0.12" stop-color="#fff"/><stop offset="0.75" stop-color="#000"/></radialGradient>
+<radialGradient id="looseg" cx="50%" cy="{cy*100:.1f}%" r="70%">
+  <stop offset="0.45" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient>
+<mask id="tightmask" maskUnits="userSpaceOnUse" x="{ox}" y="0" width="{W+2*b}" height="{H+2*b}">
+  <rect x="{ox}" y="0" width="{W+2*b}" height="{H+2*b}" fill="url(#tightg)"/></mask>
+<mask id="loosemask" maskUnits="userSpaceOnUse" x="{ox}" y="0" width="{W+2*b}" height="{H+2*b}">
+  <rect x="{ox}" y="0" width="{W+2*b}" height="{H+2*b}" fill="url(#looseg)"/></mask>
+<radialGradient id="glow"><stop offset="0" stop-color="#d9907a" stop-opacity="0.16"/>
+  <stop offset="0.5" stop-color="#b8606a" stop-opacity="0.06"/><stop offset="1" stop-color="#b8606a" stop-opacity="0"/></radialGradient>
+<radialGradient id="corners" cx="50%" cy="{cy*100:.1f}%" r="75%">
+  <stop offset="0.5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.30"/></radialGradient>
+<radialGradient id="edgewear" cx="50%" cy="50%" r="72%">
+  <stop offset="0.82" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.14"/></radialGradient>
+</defs>'''
+
+
+def defs(px):
+    u = px / 300.0
+    return f'''<defs>
+{cloth_filter("cloth", u)}
+{cloth_filter("cloth_coarse", u, 0.5, 1.05)}
+{cloth_filter("cloth_fine", u, 1.9)}
+{cloth_filter("cloth_linen", u, 2.3, 0.8)}
 <radialGradient id="vign" cx="50%" cy="46%" r="72%">
   <stop offset="0.55" stop-color="#000" stop-opacity="0"/>
   <stop offset="1" stop-color="#000" stop-opacity="0.32"/>
@@ -274,6 +391,8 @@ def main():
     ap.add_argument("--rope-rfrac", type=float, default=0.42, help="rope centerline radius / mask width (printed by rope_mask.py)")
     ap.add_argument("--rope-scale", type=float, default=1.0, help="rope ring radius as a fraction of the sign circle (default 1.0)")
     ap.add_argument("--out", default=str(HERE / "out"))
+    ap.add_argument("--cloth", default="", choices=[""] + CLOTHS,
+                    help="cloth texture variant; writes only out/cloth-<name>.png and leaves the default outputs alone")
     o = ap.parse_args()
     from PIL import Image, ImageDraw
     import resvg_py
@@ -289,7 +408,8 @@ def main():
     rope = pathlib.Path(o.rope).resolve() if o.rope else None
 
     full = svg_doc(o, px, build_front(o, px))
-    (out / "front-cover.svg").write_text(full)
+    if not o.cloth:
+        (out / "front-cover.svg").write_text(full)
 
     def render(svg):
         # embed the image as a data URI for the renderer (the saved SVG keeps the file link)
@@ -300,6 +420,10 @@ def main():
         return Image.open(io.BytesIO(bytes(resvg_py.svg_to_bytes(svg_string=svg, skip_system_fonts=True))))
 
     img = render(full).convert("RGB")
+    if o.cloth:
+        img.save(out / f"cloth-{o.cloth}.png", dpi=(px, px))
+        print(f"done: {out / f'cloth-{o.cloth}.png'}")
+        return
     img.save(out / "front-cover.png", dpi=(px, px))
 
     # guides copy
