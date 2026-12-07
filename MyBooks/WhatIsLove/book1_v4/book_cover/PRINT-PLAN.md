@@ -33,3 +33,8 @@ Final typeset page count; cream stock and weight; the printer's cover template; 
 
 ## Color interior (checked 2026-12-07)
 BookPrintOnDemand.com offers four-color interiors for 6x9 perfect bound ("short run four color books", FAQ Q31). No published color price: log in at app.bookprintondemand.com, upload a matching PDF to get the quote. B&W formula: $1.40 cover + $0.011/page (402 pages -> ~$5.82/copy, ~$1,455 for 250, before shipping). Files: PDF/X-1a:2001 CMYK, fonts embedded; color interior uses the Distiller "Color" setting. Builds: trade10 (color), trade10print (grayscale).
+
+## Print files (2026-12-07)
+- Color for printer: bin/build trade10printcolor (white page, crimson accents; order cream paper).
+- Black-and-white for printer: bin/build trade10print.
+- Screen reading copy: bin/build trade10 (cream page tint; never send to the printer).
