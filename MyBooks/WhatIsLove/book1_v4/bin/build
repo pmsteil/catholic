@@ -287,6 +287,13 @@ def shrink_end_matter(text: str) -> str:
     if not m:
         return text
     head, tail = text[: m.end()], text[m.end():]
+    # End matter stays out of the table of contents: mark its headings unlisted.
+    def _unlist(s: str) -> str:
+        return re.sub(r"(?m)^(#{1,6} [^\n{]*?)\s*$", r"\1 {.unlisted .unnumbered}", s)
+    hs = head.rfind("\n#", 0, m.start() + 1)
+    hs = 0 if hs < 0 else hs + 1
+    head = head[:hs] + _unlist(head[hs:])
+    tail = _unlist(tail)
     return f"{head}\n\n\\begingroup{END_MATTER_SIZE}\n{tail.rstrip()}\n\n\\par\\endgroup\n"
 
 
