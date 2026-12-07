@@ -59,7 +59,7 @@ def main():
     from pypdf import PdfReader, PdfWriter, Transformation
 
     paras = [p.strip() for p in pathlib.Path(o.text).read_text().split("\n\n") if p.strip()]
-    (band, hook, intro, definition, children, structure, audience, endorse, notes, bio, _bottom) = paras
+    (band, hook, intro, definition, children, structure, audience, endorse, bio, _bottom) = paras
 
     px = o.dpi; b = o.bleed * px
     W, H = o.trim_w * px, o.trim_h * px
@@ -118,12 +118,11 @@ def main():
                f'stroke-width="{0.8*pt}" stroke-dasharray="{4*pt} {3*pt}" opacity="0.8"/>')
     line(endorse, FONT_ITA, 10 * pt, y - 0.05 * px + eh / 2 + 3.3 * pt, SOFT)
     y += eh + 0.12 * px
-    y = block(notes, FONT_ITA, 10.2 * pt, y, SOFT, 1.3) + 0.02 * px
     y = block(bio, FONT_REG, 10.2 * pt, y, SOFT, 1.3)
     text_bottom = y
 
     # bottom row: QR (left), ISBN (middle), barcode box (lower right, inside safe zone)
-    sb = (o.safe) * px
+    sb = (o.safe + 0.1) * px  # 0.1 in inside the safe line
     bw, bh = 2.0 * px, 1.2 * px
     bx, by = tx1 - sb - bw, b + H - sb - bh
     art.append(f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" fill="#ffffff"/>')
@@ -153,7 +152,8 @@ def main():
     img = render(full_svg); img.save(out / "back-cover.png", dpi=(px, px))
     g = img.copy(); dr = ImageDraw.Draw(g)
     dr.rectangle([tx0, b, tx1 - 1, b + H], outline=(255, 0, 0), width=2)
-    dr.rectangle([tx0 + sb, b + sb, tx1 - sb, b + H - sb], outline=(0, 220, 255), width=2)
+    sg = o.safe * px
+    dr.rectangle([tx0 + sg, b + sg, tx1 - sg, b + H - sg], outline=(0, 220, 255), width=2)
     g.save(out / "back-cover-guides.png")
 
     bg = render(doc(art)); buf = io.BytesIO(); bg.save(buf, "PDF", resolution=px, quality=95, subsampling=0); buf.seek(0)
