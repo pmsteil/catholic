@@ -439,8 +439,6 @@ For readers who want to go deeper into how the Old Testament covenants and sacri
 
 ### Notes
 
-\footnotesize
-
 1. St. Augustine, *Confessions* I, 1, 1; quoted in *Catechism of the Catholic Church*, §30.
 2. St. Irenaeus, *Against Heresies* IV, 20, 7; quoted in *Catechism of the Catholic Church*, §294.
 3. Council of Trent (1562), Session XXII, *Doctrine on the Sacrifice of the Mass*, ch. 2 (DS 1743); quoted in *Catechism of the Catholic Church*, §1367.
@@ -453,4 +451,3 @@ For readers who want to go deeper into how the Old Testament covenants and sacri
 10. Vatican II, *Gaudium et Spes* (1965), §24.
 11. Philippians 2:3; Vatican II, *Gaudium et Spes* (1965), §24 ("Man cannot fully find himself except through a sincere gift of himself"); *Catechism of the Catholic Church*, §1601 (marriage as covenant, not contract).
 
-\normalsize

@@ -394,10 +394,7 @@ Twelve counterfeits. Twelve failures of this test. Only God's Perfect Love passe
 
 ### Notes
 
-\footnotesize
-
 1. Cumulative U.S. abortions since *Roe v. Wade* (1973). No agency publishes an official cumulative total. The National Right to Life Committee estimates about 63 million (*The State of Abortion in the United States*, January 2022), built from CDC and Guttmacher Institute annual counts. For current annual figures, see Chapter 1, note 4.
 
 2. Stéphane Courtois, in his introduction to *The Black Book of Communism: Crimes, Terror, Repression* (Harvard University Press, 1999; French edition 1997), estimates close to 100 million deaths under Communist regimes in the 20th century. Historians argue about the exact figure; none puts it below tens of millions.
 
-\normalsize

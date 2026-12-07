@@ -273,6 +273,23 @@ def transform_html_widgets(markdown: str, profile: Optional[str]) -> str:
     return markdown
 
 
+# End matter of a chapter (Further Study, Recommended Reading, Notes, ...) is set
+# in one smaller size. It starts at the first "## Further Study" /
+# "## For Further Study" heading, or at "### Notes" when a chapter has no
+# Further Study, and runs to the end of the file. Chapter files carry no
+# manual \footnotesize for this; the size lives here only.
+END_MATTER_RE = re.compile(r"^(##\s+(?:For\s+)?Further\s+Study|###\s+Notes)\s*$", re.MULTILINE)
+END_MATTER_SIZE = "\\footnotesize"
+
+
+def shrink_end_matter(text: str) -> str:
+    m = END_MATTER_RE.search(text)
+    if not m:
+        return text
+    head, tail = text[: m.end()], text[m.end():]
+    return f"{head}\n\n\\begingroup{END_MATTER_SIZE}\n{tail.rstrip()}\n\n\\par\\endgroup\n"
+
+
 def filter_conditional_content(text: str, profile: Optional[str]) -> str:
     """
     Filter content based on profile.
@@ -407,6 +424,9 @@ def preprocess_files(files: List[str], profile: Optional[str] = None) -> List[st
             transformed = re.sub(r"\\hfill\\small\s*", "", transformed)
 
         name_only = Path(path).name
+
+        if profile != "audiomd":
+            transformed = shrink_end_matter(transformed)
 
         # For audiomd profile, add chapter numbers to markdown headings
         if add_chapter_numbers:

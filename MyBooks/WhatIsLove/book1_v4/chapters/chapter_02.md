@@ -193,8 +193,5 @@ We begin with the first word of our definition: **sacred**. Why start there? Bec
 
 ### Notes
 
-\footnotesize
-
 1. The Basiliad, begun by Basil of Caesarea outside Caesarea in Cappadocia around 372 on land given by the Emperor Valens; scholars differ over whether to call it the first hospital, but it is the earliest serving the wider public for which substantial evidence survives. Bologna is conventionally dated to 1088 and Paris to the middle of the twelfth century, both grown from cathedral and monastic schools. On exchange and restitution, the School of Salamanca in the sixteenth century — Domingo de Soto, Martín de Azpilcueta, Luis de Molina — treated market value, currency exchange and just price as questions of justice before they were questions of economics. The encyclical is *Mit brennender Sorge*, issued by Pius XI, dated 14 March 1937, and read from German pulpits on Palm Sunday, 21 March; it condemned the idolizing of race and State, though it named neither Hitler nor the Nazi Party directly.
 
-\normalsize

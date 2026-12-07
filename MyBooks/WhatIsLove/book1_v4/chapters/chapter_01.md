@@ -181,8 +181,6 @@ The problem is clear—but what is the answer? The next chapter reveals it.
 
 ### Notes
 
-\footnotesize
-
 1. California's SAFETY Act (Assembly Bill 1955, 2024) bars school districts from adopting any policy that requires staff to notify parents of a student's stated gender identity; comparable district policies exist in other states. The question is in active federal litigation; in *Mirabelli v. Bonta* (No. 25A810, March 2, 2026) the U.S. Supreme Court restored, for objecting parents, a federal injunction against California policies that keep a student's gender identity from them.
 2. U.S. Census Bureau, *Current Population Survey: Families and Living Arrangements* (2023 data), Table C3 — of 72.3 million children in the United States, about 17.8 million (15.1 million living with their mother only and 2.7 million with neither parent), close to one in four, live in a home with no father present.
 3. Congressional Research Service, *Marriage Penalties and Bonuses in the Federal Tax Code*, R49020 (July 2026); Congressional Budget Office, *Effective Marginal Tax Rates for Low- and Moderate-Income Workers* (2012) — the interaction of the tax code with means-tested benefit phase-outs can leave a low-income household financially worse off married than unmarried.
@@ -191,4 +189,3 @@ The problem is clear—but what is the answer? The next chapter reveals it.
 6. Haidt and Joseph, "Intuitive Ethics," *Daedalus* 133 (2004); Henrich, *The Secret of Our Success* (2016); Smith, *Moral, Believing Animals* (2003) — cross-cultural, cognitive, and sociological research supporting a shared moral intuition beneath surface-level cultural variation.
 7. *Catechism of the Catholic Church*, §§27–30, 33, 1776–1780, 1954–1962, 2070; *Gaudium et Spes* (Vatican II), §16.
 
-\normalsize

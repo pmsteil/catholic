@@ -245,8 +245,5 @@ But where does this Perfect Love come from? How do we receive it? The answer is 
 
 ### Notes
 
-\footnotesize
-
 1. Cumulative U.S. abortions since *Roe v. Wade* (1973). No agency publishes an official cumulative total. The National Right to Life Committee estimates about 63 million (*The State of Abortion in the United States*, January 2022), built from CDC and Guttmacher Institute annual counts. For current annual figures, see Chapter 1, note 4.
 
-\normalsize

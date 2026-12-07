@@ -339,8 +339,6 @@ Mercy always comes at a cost, and that cost is sacrifice. In Chapter 9, we turn 
 
 ### Notes
 
-\footnotesize
-
 1. St. John Paul II, *Redemptoris Missio* (1990), §13.
 2. Agenzia Fides, *Catholic Church Statistics 2025*, published by the Holy See Press Office (17 October 2025), from the *Statistical Yearbook of the Church*; figures as of 31 December 2023: 5,377 hospitals, 13,895 dispensaries, 15,566 homes for the elderly, the chronically ill and the disabled, and 8,593 orphanages.
 3. Pope Leo XIV, Address to the Participants in the Colloquium promoted by the Dicastery for Interreligious Dialogue and the Royal Institute for Inter-Faith Studies (11 May 2026).
@@ -348,4 +346,3 @@ Mercy always comes at a cost, and that cost is sacrifice. In Chapter 9, we turn 
 5. St. Thomas Aquinas, *Summa Theologiae* II-II, q.159, a.1 (cruelty as the vice directly opposed to clemency, the virtue by which one is inclined to lessen punishment).
 6. *Catechism of the Catholic Church*, §2091; St. John Paul II, *Dives in Misericordia* (1980), §2.
 
-\normalsize
