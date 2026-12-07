@@ -1,0 +1,233 @@
+title: What Is Love?
+subtitle: God's Perfect Love is the sacred gift of covenant binding truth, justice, mercy and sacrifice into life-giving communion.
+author: Patrick Steil, St. John Paul II University Parish, Denton TX
+edition: Draft for Theological Review — Not for Publication — August 2026
+lang: en-US
+documentclass: book
+classoption: [twoside, openany]
+numbersections: true
+secnumdepth: 0
+toc-depth: 0
+notes-pages: 2
+colorlinks: false
+links-as-notes: true
+top-level-division: chapter
+header-includes:
+  - |
+    \usepackage{setspace}
+    \setstretch{1.15}
+  - |
+    \usepackage{microtype}
+    \microtypesetup{protrusion=true}
+  - |
+    \widowpenalty=10000
+    \clubpenalty=10000
+    \displaywidowpenalty=10000
+    \brokenpenalty=5000
+    \setlength{\emergencystretch}{1.5em}
+  - |
+    ```{=latex}
+    \newXeTeXintercharclass\wildashclass
+    \XeTeXcharclass 45=\wildashclass
+    \XeTeXinterchartoks\wildashclass 0={\allowbreak}
+    \AtBeginDocument{\XeTeXinterchartokenstate=1}
+    ```
+  - |
+    ```{=latex}
+    \usepackage{needspace}
+    \makeatletter
+    \AtBeginDocument{\pretocmd{\section}{\needspace{3.5\baselineskip}}{}{}\pretocmd{\subsection}{\if@nobreak\else\needspace{3\baselineskip}\fi}{}{}}
+    \makeatother
+    ```
+  - |
+    \usepackage{parskip}
+    \setlength{\parskip}{0.5\baselineskip plus 2pt}
+  - |
+    \usepackage{pifont}
+    \providecommand{\cmark}{\ding{51}}
+    \providecommand{\xmark}{\ding{55}}
+    \providecommand{\starmark}{\ding{72}}
+  - |
+    \usepackage{xcolor}
+    \definecolor{crimsontext}{HTML}{8a2323}
+    \definecolor{goldframe}{HTML}{be985c}
+    \definecolor{pagecream}{HTML}{f8f6f0}
+  - |
+    \AtEndDocument{\clearpage\ifodd\ReadonlyShipoutCounter\null\thispagestyle{empty}\clearpage\fi}
+  - |
+    \usepackage{fontspec}
+    \input{build/fontsetup.tex}
+  - |
+    \usepackage{quoting}
+    \quotingsetup{vskip=6pt,leftmargin=1em,rightmargin=1em,font=\itshape\color{crimsontext}}
+  - |
+    \usepackage{tocloft}
+    \AtBeginDocument{
+      \cftsetindents{chapter}{0em}{2.5em}
+      \cftsetindents{section}{1.5em}{2.3em}
+      \cftsetindents{subsection}{3.0em}{3.2em}
+      \cftsetindents{subsubsection}{4.5em}{4.1em}
+      % (No custom number formatting macros; rely on wider number box)
+      \renewcommand{\cftchapaftersnum}{\hspace{0.75em}}
+      \renewcommand{\cftsecaftersnum}{\hspace{0.75em}}
+      \renewcommand{\cftsubsecaftersnum}{\hspace{0.75em}}
+      \renewcommand{\cftpartfont}{\headerfont\color{crimsontext}\large\scshape}
+      \renewcommand{\cftpartpagefont}{\headerfont\color{crimsontext}\large\scshape}
+    }
+  - |
+    \usepackage{fancyhdr}
+    \pagestyle{fancy}
+    \fancyhf{}
+    \setlength{\headheight}{14.5pt}
+    \makeatletter
+    \renewcommand{\chaptermark}[1]{%
+      \def\temparg{#1}%
+      \def\prefacetext{Preface}%
+      \def\introtext{Introduction}%
+      \def\titletext{What is Love?}%
+      \def\epiloguetext{Epilogue — Be Perfect}%
+      \ifx\temparg\prefacetext
+        \markboth{Preface}{Preface}%
+      \else\ifx\temparg\introtext
+        \markboth{Introduction}{Introduction}%
+      \else\ifx\temparg\titletext
+        \markboth{}{}%
+      \else\ifx\temparg\epiloguetext
+        \markboth{Epilogue}{Be Perfect}%
+      \else
+        \markboth{\@chapapp\ \thechapter}{#1}%
+      \fi\fi\fi\fi
+    }
+    \makeatother
+    \renewcommand{\sectionmark}[1]{}
+    \fancyhead[LE]{\footnotesize\color{crimsontext} \leftmark}
+    \fancyhead[RO]{\footnotesize\color{crimsontext} \rightmark}
+  - |
+    \makeatletter
+    \def\cleardoublepage{%
+      \clearpage
+      \if@twoside
+        \ifodd\c@page\else
+          \hbox{}%
+          \thispagestyle{empty}%
+          \newpage
+          \if@twocolumn\hbox{}\newpage\fi
+        \fi
+      \fi
+    }
+    \makeatother
+    \fancyfoot[CE,CO]{\color{crimsontext}\thepage}
+  - |
+    \renewcommand{\maketitle}{}
+  - |
+    \definecolor{lightcream}{HTML}{f8f6f0}
+    \newenvironment{blockquote}{%
+      \begin{tcolorbox}[
+        colback=lightcream,
+        colframe=goldframe,
+        leftrule=5pt,
+        rightrule=0pt,
+        toprule=0pt,
+        bottomrule=0pt,
+        left=15pt,
+        right=8pt,
+        top=8pt,
+        bottom=8pt,
+        before skip=0.6em,
+        after skip=0.6em,
+        boxsep=0pt
+      ]
+      \itshape\color{crimsontext}\fontsize{11}{13.2}\selectfont
+    }{%
+      \end{tcolorbox}
+    }
+  - |
+    \newcommand{\scriptureref}[1]{%
+      \par\vspace{0.3em}\hfill{\small\upshape — #1}%
+    }
+  - |
+    \usepackage{tcolorbox}
+  - |
+    \usepackage{etoolbox}
+    \AtBeginEnvironment{longtable}{\footnotesize}
+  - |
+    \definecolor{goldframe50}{HTML}{dfc4aa}
+    \newenvironment{callout}{%
+      \begin{tcolorbox}[
+        colback=goldframe50,
+        colframe=goldframe50,
+        arc=4pt,
+        boxrule=0pt,
+        left=12pt,
+        right=12pt,
+        top=10pt,
+        bottom=10pt,
+        before skip=0.8em,
+        after skip=0.8em
+      ]
+      \color{crimsontext}\itshape\linespread{1.3}\selectfont
+    }{%
+      \end{tcolorbox}
+    }
+  - |
+    \usepackage{scalefnt}
+    \usepackage{titlesec}
+    \makeatletter
+    \titleformat{\chapter}{\raggedright\headerfont\color{crimsontext}\linespread{0.85}\Huge\scalefont{0.95}\addfontfeature{LetterSpace=-5}\scshape\hyphenpenalty=10000\exhyphenpenalty=10000}{\if@mainmatter\Roman{chapter}.\ \fi}{0pt}{}
+    \titlespacing*{\chapter}{0pt}{20pt}{18pt}
+    \AtBeginDocument{%
+      \renewcommand{\tableofcontents}{%
+        \if@twocolumn\@restonecoltrue\onecolumn\else\@restonecolfalse\fi
+        \if@openright\cleardoublepage\else\clearpage\fi
+        \thispagestyle{plain}%
+        \global\@topnum\z@
+        \@afterindenttrue
+        {\parindent\z@\raggedright\headerfont\color{crimsontext}\Huge\scshape\contentsname\par\nobreak\vskip 30\p@}%
+        \@mkboth{\MakeUppercase\contentsname}{\MakeUppercase\contentsname}%
+        \@starttoc{toc}%
+        \if@restonecol\twocolumn\fi
+      }%
+    }
+    \makeatother
+    \titleformat{\section}{\headerfont\color{crimsontext}\scshape\large}{}{0pt}{}
+    \titleformat{\subsection}{\headerfont\color{crimsontext}\itshape\normalsize}{}{0pt}{}
+    \titleformat{\part}[display]{\headerfont}{\begin{center}\strut{\color{goldframe}\rule{2in}{0.8pt}}\\[0.6em]{\color{crimsontext}\Large\scshape\partname\ \Roman{part}}\\[0.6em]\strut{\color{goldframe}\rule{2in}{0.8pt}}\end{center}}{1.2em}{\centering\color{crimsontext}\Huge\scshape}
+    \titlespacing*{\section}{0pt}{1.6ex plus .5ex}{0.8ex}
+    \titlespacing*{\subsection}{0pt}{1.2ex plus .4ex}{0.5ex}
+    \titlespacing*{\part}{0pt}{0.3\textheight}{0.2\textheight}
+geometry:
+  - paperwidth=6in
+  - paperheight=9in
+  - inner=0.6in
+  - outer=0.55in
+  - top=0.7in
+  - bottom=0.8in
+  - bindingoffset=0.25in
+chapters:
+  - 0_cover.md
+  - 0b_giftplate.md
+  - 1_frontmatter.md
+  - 2_preface.md
+  - 3_introduction.md
+  - part_1.md
+  - chapter_01.md
+  - chapter_02.md
+  - part_2.md
+  - chapter_03.md
+  - chapter_04.md
+  - chapter_05.md
+  - chapter_06.md
+  - chapter_07.md
+  - chapter_08.md
+  - chapter_09.md
+  - chapter_10.md
+  - part_3.md
+  - chapter_11.md
+  - chapter_12.md
+  - chapter_13.md
+  - chapter_14.md
+  - chapter_15.md
+  - chapter_16.md
+  - part_4.md
+  - chapter_17.md
+  - epilogue.md
