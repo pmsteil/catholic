@@ -7,12 +7,15 @@
 Reuses build_cover.py (front) and build_back.py (back) unchanged; it runs them into a
 temporary folder with 0.25 in bleed and stitches their PDFs and PNGs with a new spine.
 
-Geometry: spine width = pages / ppi in (default 384 / 360 = 1.067 in). Bleed 0.25 in on the
-outside edges only, so the wrap is (6 + spine + 6 + 0.5) x 9.5 in. The spine shows the title only,
+Geometry: spine width follows BookPrintOnDemand's rule (template-calculator page, read 2026-12-07):
+spine = paper factor * pages / 2 + 0.02 in, factor 0.00474 for Standard (60#) paper, 0.0031 for
+Light Weight (40#). 384 pages on Standard = 0.932 in. --ppi overrides it with pages / ppi.
+Bleed 0.25 in on the outside edges only, so the wrap is (6 + spine + 6 + 0.5) x 9.5 in
+(the printer's FAQ: 12.5 in + spine wide). The spine shows the title only,
 reading top to bottom (US), at least --spine-safe from each fold.
 
 Usage:
-  DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib uv run build_wrap.py [--pages 384] [--ppi 360] [--dpi 300]
+  DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib uv run build_wrap.py [--pages 384] [--paper standard|light] [--ppi N] [--dpi 300]
 
 Outputs (in --out): wrap-cover.png, wrap-cover-guides.png, wrap-cover.pdf
 """
@@ -22,11 +25,17 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from build_cover import text_path, defs, FONT_REG, CLOTH, CREAM  # noqa: E402
 
+# BookPrintOnDemand caliper per leaf (two pages), in inches, from its template calculator
+PAPER = {"standard": 0.00474, "light": 0.0031}
+
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--pages", type=int, default=384, help="page count (default 384)")
-    ap.add_argument("--ppi", type=float, default=360, help="pages per inch of paper (default 360)")
+    ap.add_argument("--paper", choices=sorted(PAPER), default="standard",
+                    help="BookPrintOnDemand paper: standard (60#, default) or light (40#)")
+    ap.add_argument("--ppi", type=float, default=None,
+                    help="pages per inch; overrides the printer rule with spine = pages / ppi")
     ap.add_argument("--dpi", type=int, default=300)
     ap.add_argument("--bleed", type=float, default=0.25)
     ap.add_argument("--safe", type=float, default=0.25, help="safe zone inside trim on the panels")
@@ -39,7 +48,7 @@ def main():
     from pypdf import PdfReader, PdfWriter, Transformation, PageObject
 
     px, bl = o.dpi, o.bleed
-    sw = o.pages / o.ppi
+    sw = o.pages / o.ppi if o.ppi else PAPER[o.paper] * o.pages / 2 + 0.02
     TW, TH = 6.0, 9.0
     Wi, Hi = 2 * TW + sw + 2 * bl, TH + 2 * bl
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="wilwrap-"))

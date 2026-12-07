@@ -20,6 +20,14 @@ Formula used: $1.40 cover + $0.011 per interior page. 334 pages -> $5.074/copy, 
 - Barcode space 2 x 1.2 in, lower right of back
 - Export: CMYK PDF/X-1a:2001, fonts embedded
 
+## Printer cover rule (checked 2026-12-07, T2570)
+Source: the JavaScript of https://bookprintondemand.com/template-calculator and FAQ Q33.
+- Spine = paper factor x pages / 2 + 0.02 in. Factor 0.00474 for Standard (60# house offset), 0.0031 for Light Weight (40#). The calculator lists no cream or white choice; Standard is the 60# stock.
+- Bleed 0.25 in on each outside edge. Full cover = 12.5 in + spine wide, 9.5 in high for 6x9.
+- 384 pages, Standard: spine 0.930 in, full wrap 13.430 x 9.500 in. build_wrap.py uses this rule by default (--paper standard|light; --ppi still overrides).
+- out/wrap-cover.pdf rebuilt and measured 13.430 x 9.500 in (was 13.567 in with the old 360 PPI guess, spine 1.067 in).
+- Rebuild with the final page count: `uv run build_wrap.py --pages N`. Confirm against the cover template in the printer's app (app.bookprintondemand.com) when the book is set up there.
+
 ## Older decisions (2025) that the 2026 cover replaced or must reconcile
 - Subtitle then: "God's Perfect Love — Restoring Truth, Justice, and Mercy to a Divided World" (2026 cover uses "God's Perfect Love").
 - Fonts then: Cinzel Decorative (title), Libre Baskerville (body). 2026 code cover uses EB Garamond.
