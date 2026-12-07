@@ -402,5 +402,5 @@ This is where Part III begins. In Chapter 11, we turn to prudence: the virtue th
 
 1. St. Ignatius of Antioch, *Letter to the Ephesians* 20, in *Ante-Nicene Fathers*, vol. 1.
 2. St. Polycarp of Smyrna, *Letter to the Philippians* 9, 13, in *Ante-Nicene Fathers*, vol. 1.
-3. In promulgating the new Roman Missal, Pope St. Paul VI wrote that the Roman Canon "took on an unchangeable form during the fourth and fifth centuries." Pope St. Paul VI, Apostolic Constitution *Missale Romanum* (1969). St. Ignatius is named in the *Nobis quoque peccatoribus* of the Roman Canon (*The Roman Missal*, Eucharistic Prayer I), among the saints whose names the priest may say or leave out.
+3. Pope St. Paul VI, Apostolic Constitution *Missale Romanum* (1969), promulgating the new Roman Missal: the Roman Canon "took on an unchangeable form during the fourth and fifth centuries." St. Ignatius is named in the *Nobis quoque peccatoribus* of the Roman Canon (*The Roman Missal*, Eucharistic Prayer I), among the saints whose names the priest may say or leave out.
 
