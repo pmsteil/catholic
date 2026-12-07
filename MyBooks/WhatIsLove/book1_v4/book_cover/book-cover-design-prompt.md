@@ -172,6 +172,16 @@ For parish, ministry, and personal use: https://whatislove.life
 
 ---
 
+**Facts block (bottom right, under the barcode):**
+
+- ISBN: `[ISBN PLACEHOLDER: 978-X-XXXXX-XXX-X, paperback; task T2563, not yet bought]`
+- Barcode: EAN-13 made from the ISBN above (2 x 1.2 in, see PRINT-PLAN.md)
+- Imprint: `[IMPRINT PLACEHOLDER: name on the Bowker record]`
+
+Each format (paperback, hardcover, ebook) needs its own ISBN. Do not print the cover until the placeholders are replaced.
+
+---
+
 **Designer note on back cover layout:**
 - Title (*What is Love?*) repeated in small caps or restrained serif at the very top
 - Scripture quote in italic, centered, modest size

@@ -29,4 +29,4 @@ Formula used: $1.40 cover + $0.011 per interior page. 334 pages -> $5.074/copy, 
 - Parish: St. John Paul II Catholic University Parish, Denton, Texas.
 
 ## Open before printing
-Final typeset page count; cream stock and weight; the printer's cover template; current price for 250; byline on spine/back; publication year; ISBN; spine and back text; author photo; Scripture permissions (task 2391); interior font size, margins, gutter.
+Final typeset page count; cream stock and weight; the printer's cover template; current price for 250; byline on spine/back; publication year; ISBN (task T2563; BookPrintOnDemand gives none, so it comes from Bowker; placeholder in the facts block of book-cover-design-prompt.md); spine and back text; author photo; Scripture permissions (task 2391); interior font size, margins, gutter.
