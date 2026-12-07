@@ -465,6 +465,15 @@ def preprocess_files(files: List[str], profile: Optional[str] = None) -> List[st
             if debug_log:
                 print(f"[build] frontmatter starred: {name_only} → {safe_title}")
 
+        # List the Preface, Introduction and Author's Note in the contents (Patrick, 2026-12-07)
+        if insert_tex_markers and name_only in ("2_preface.md", "3_introduction.md", "z_authors_note.md") and "\\addcontentsline" not in transformed:
+            m_star = re.search(r"^\\chapter\*\{(.+?)\}[ \t]*$", transformed, flags=re.MULTILINE)
+            m_h1 = re.search(r"^#\s+(.+?)[ \t]*$", transformed, flags=re.MULTILINE)
+            m_any = m_star or m_h1
+            if m_any:
+                entry = m_any.group(1).replace("{", "\\{").replace("}", "\\}")
+                transformed = transformed[: m_any.end()] + f"\n\n\\addcontentsline{{toc}}{{chapter}}{{{entry}}}\n" + transformed[m_any.end():]
+
         # Optionally force \chapter at top for numbered chapters and appendices
         if force_chapter_top and (
             re.match(r"^(chapter_\d+\.md)$", name_only, flags=re.IGNORECASE) or ("appendix" in name_only.lower())
