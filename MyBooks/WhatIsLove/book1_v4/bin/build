@@ -85,6 +85,46 @@ def read_order_from_metadata(metadata_path: Path) -> Optional[List[str]]:
     return chapters or None
 
 
+def read_scalar_from_metadata(metadata_path: Path, key: str) -> Optional[str]:
+    # Minimal YAML parsing for a top-level scalar such as 'notes-pages: 2'
+    if not metadata_path.exists():
+        return None
+    pat = re.compile(rf"^{re.escape(key)}:\s*(.+?)\s*$")
+    with metadata_path.open("r", encoding="utf-8") as f:
+        for raw in f:
+            m = pat.match(raw.rstrip("\n"))
+            if m:
+                return m.group(1).strip().strip("'\"")
+    return None
+
+
+def profile_metadata_path(profile: Optional[str]) -> Path:
+    if profile and profile != "default":
+        p = METADATA_PROFILES_DIR / f"book-profile-{profile}.yaml"
+        if p.exists():
+            return p
+    return METADATA_FILE
+
+
+# One lined "Notes" page for readers and reviewers (profile key 'notes-pages: N').
+# Running heads keep the chapter's marks; the page number stays in the footer.
+# Not added to the table of contents.
+NOTES_PAGE_TEX = (
+    "\\clearpage\n"
+    "\\thispagestyle{fancy}\n"
+    "\\noindent{\\headerfont\\color{crimsontext}\\scshape\\large Notes}\\par\\nobreak\n"
+    "\\vspace{0.4em}\n"
+    "{\\color{black!35}\\leaders\\vbox to 0.32in{\\vfil\\hrule width\\linewidth height 0.4pt}\\vfill}\n"
+    "\\clearpage\n"
+)
+
+
+def notes_pages_tex(count: int) -> str:
+    if count <= 0:
+        return ""
+    return "\n\n```{=latex}\n" + NOTES_PAGE_TEX * count + "```\n"
+
+
 def discover_profiles() -> List[str]:
     # Dynamically discover available profiles by looking for book-profile-*.yaml files
     profiles = ["default"]  # Default is always available
@@ -382,6 +422,11 @@ def preprocess_files(files: List[str], profile: Optional[str] = None) -> List[st
 
     insert_tex_markers = profile != "audiomd"
 
+    try:
+        notes_pages = int(read_scalar_from_metadata(profile_metadata_path(profile), "notes-pages") or 0)
+    except ValueError:
+        notes_pages = 0
+
     if insert_tex_markers:
         # Insert front matter toggle as Markdown (raw TeX) so pandoc still uses its LaTeX template
         frontmatter_file = Path(tmpdir) / "00__frontmatter.md"
@@ -547,6 +592,12 @@ def preprocess_files(files: List[str], profile: Optional[str] = None) -> List[st
             with open(br, "w", encoding="utf-8") as bf:
                 bf.write(f"\\{break_before_each}\n")
             out_files.append(str(br))
+
+        # Lined Notes pages after each numbered chapter and the Epilogue
+        if insert_tex_markers and notes_pages and (
+            re.match(r"^chapter_\d+\.md$", name_only, flags=re.IGNORECASE) or name == "epilogue.md"
+        ):
+            transformed = transformed.rstrip() + notes_pages_tex(notes_pages)
 
         dst = Path(tmpdir) / name_only
         with open(dst, "w", encoding="utf-8") as f:

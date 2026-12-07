@@ -8,6 +8,7 @@ classoption: [twoside, openany]
 numbersections: true
 secnumdepth: 0
 toc-depth: 0
+notes-pages: 2
 colorlinks: false
 links-as-notes: true
 top-level-division: chapter
@@ -18,6 +19,26 @@ header-includes:
   - |
     \usepackage{microtype}
     \microtypesetup{protrusion=true}
+  - |
+    \widowpenalty=10000
+    \clubpenalty=10000
+    \displaywidowpenalty=10000
+    \brokenpenalty=5000
+    \setlength{\emergencystretch}{1.5em}
+  - |
+    ```{=latex}
+    \newXeTeXintercharclass\wildashclass
+    \XeTeXcharclass 45=\wildashclass
+    \XeTeXinterchartoks\wildashclass 0={\allowbreak}
+    \AtBeginDocument{\XeTeXinterchartokenstate=1}
+    ```
+  - |
+    ```{=latex}
+    \usepackage{needspace}
+    \makeatletter
+    \AtBeginDocument{\pretocmd{\section}{\needspace{3.5\baselineskip}}{}{}\pretocmd{\subsection}{\if@nobreak\else\needspace{3\baselineskip}\fi}{}{}}
+    \makeatother
+    ```
   - |
     \usepackage{parskip}
     \setlength{\parskip}{0.5\baselineskip plus 2pt}
@@ -31,7 +52,9 @@ header-includes:
     \definecolor{crimsontext}{HTML}{8a2323}
     \definecolor{goldframe}{HTML}{be985c}
     \definecolor{pagecream}{HTML}{f8f6f0}
-    \pagecolor{pagecream}
+    \selectcolormodel{gray}
+  - |
+    \AtEndDocument{\clearpage\ifodd\ReadonlyShipoutCounter\null\thispagestyle{empty}\clearpage\fi}
   - |
     \usepackage{fontspec}
     \input{build/fontsetup.tex}
@@ -151,7 +174,7 @@ header-includes:
     \usepackage{scalefnt}
     \usepackage{titlesec}
     \makeatletter
-    \titleformat{\chapter}{\headerfont\color{crimsontext}\linespread{0.85}\Huge\scalefont{0.95}\addfontfeature{LetterSpace=-5}\scshape\hyphenpenalty=10000\exhyphenpenalty=10000}{\if@mainmatter\Roman{chapter}.\ \fi}{0pt}{}
+    \titleformat{\chapter}{\raggedright\headerfont\color{crimsontext}\linespread{0.85}\Huge\scalefont{0.95}\addfontfeature{LetterSpace=-5}\scshape\hyphenpenalty=10000\exhyphenpenalty=10000}{\if@mainmatter\Roman{chapter}.\ \fi}{0pt}{}
     \titlespacing*{\chapter}{0pt}{20pt}{18pt}
     \AtBeginDocument{%
       \renewcommand{\tableofcontents}{%
