@@ -6,7 +6,7 @@ Copyright © 2026 by Patrick Michael Steil
 
 ### Published by
 
-Not yet finalized — a manuscript prepared for theological review, prior to submission to the Bishop for ecclesiastical approval.
+Not yet finalized — a manuscript prepared for theological review, prior to submission to the Bishop for ecclesiastical approval. Not for publication or dissemination.
 
 ### Scripture Quotations
 
@@ -22,15 +22,17 @@ Quotations from papal encyclicals, apostolic exhortations, and other magisterial
 
 ### Nihil Obstat and Imprimatur
 
-Not yet obtained. This manuscript has not been reviewed or approved by ecclesiastical authority. It is being circulated privately to trusted priests and theologians for feedback before formal submission to the Bishop.
+Not yet obtained. This manuscript has not been reviewed or approved by ecclesiastical authority. It is being circulated privately for feedback before formal submission to the Bishop.
 
 \clearpage
 
 ### Dedication
 
-For my love, our six sons, and our baby in Heaven; for our grandchildren, great-grandchildren, and every child yet to come. Teach them all: God is Love.
+This book is dedicated to the Church who taught me God is Love through St. Mary's Catholic Church, Balboa Panama, Father Rutledge, Father Kane, Ramon and Laura Reyes and so many others who introduced me to the love that never ends.
 
-Patrick Steil, St. John Paul II University Parish of the Catholic Church, Denton TX
-August 30, 2026
+I wrote this book for my love, our six sons, and our baby in Heaven; for our grandchildren, great-grandchildren, and every child yet to come. Mine and yours. That they may all learn the fullness of where God started me:
+God is Love.
+
+Patrick Steil, St. John Paul II University Parish of the Catholic Church, Denton TX December 5, 2026
 
 \clearpage
