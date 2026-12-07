@@ -37,9 +37,10 @@ The following matrix shows which facets of love each vice offends against. Each 
 \begingroup
 \footnotesize
 \renewcommand{\arraystretch}{1.15}
-\begin{longtable}{@{}p{0.19\linewidth}p{0.53\linewidth}*{4}{>{\centering\arraybackslash}p{0.045\linewidth}}@{}}
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}p{0.19\linewidth}p{0.42\linewidth}*{4}{>{\centering\arraybackslash}p{0.06\linewidth}}@{}}
 \toprule
-\textbf{Vice} & \textbf{The defining offense} & \textbf{Truth} & \textbf{Justice} & \textbf{Mercy} & \textbf{Sacrifice} \\
+\textbf{Vice} & \textbf{The defining offense} & {\scriptsize\textbf{Truth}} & {\scriptsize\textbf{Justice}} & {\scriptsize\textbf{Mercy}} & {\scriptsize\textbf{Sacrifice}} \\
 \midrule
 \endhead
 \multicolumn{6}{@{}l}{\textbf{Opposing Theological Virtues}} \\[2pt]

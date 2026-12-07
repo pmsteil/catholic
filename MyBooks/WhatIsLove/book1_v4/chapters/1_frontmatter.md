@@ -4,9 +4,9 @@
 
 Copyright © 2026 by Patrick Michael Steil
 
-### Published by
+### Advance Reader Copy — Not for Sale
 
-Not yet finalized — a manuscript prepared for theological review, prior to submission to the Bishop for ecclesiastical approval. Not for publication or dissemination.
+This is an uncorrected advance reader copy, printed for review. The text may change before publication. Please do not quote or reproduce any part of it without the author's permission, and check quotations against the final published edition.
 
 ### Scripture Quotations
 
@@ -22,7 +22,7 @@ Quotations from papal encyclicals, apostolic exhortations, and other magisterial
 
 ### Nihil Obstat and Imprimatur
 
-Not yet obtained. This manuscript has not been reviewed or approved by ecclesiastical authority. It is being circulated privately for feedback before formal submission to the Bishop.
+Not yet obtained. This advance copy has not been reviewed or approved by ecclesiastical authority. It is shared with a small group of readers for feedback before formal submission to the Bishop.
 
 \clearpage
 
