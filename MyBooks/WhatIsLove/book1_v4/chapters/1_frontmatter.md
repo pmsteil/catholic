@@ -10,7 +10,7 @@ This is an uncorrected advance reader copy, printed for review. The text may cha
 
 ### Scripture Quotations
 
-Unless otherwise noted, Scripture quotations are from the Revised Standard Version of the Bible, copyright © 1946, 1952, and 1971 the Division of Christian Education of the National Council of the Churches of Christ in the United States of America. Used by permission. All rights reserved.
+Unless otherwise noted, Scripture quotations are from the Revised Standard Version of the Bible, Second Catholic Edition (Ignatius Edition), copyright © 2006 National Council of the Churches of Christ in the United States of America. Used by permission. All rights reserved.
 
 ### Catechism References
 
