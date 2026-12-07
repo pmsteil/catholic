@@ -7,7 +7,7 @@ documentclass: book
 classoption: [twoside, openright]
 numbersections: true
 secnumdepth: 0
-toc-depth: 3
+toc-depth: 0
 colorlinks: false
 links-as-notes: true
 top-level-division: chapter

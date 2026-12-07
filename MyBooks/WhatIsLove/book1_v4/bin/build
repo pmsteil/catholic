@@ -485,7 +485,7 @@ def preprocess_files(files: List[str], profile: Optional[str] = None) -> List[st
         if insert_tex_markers and not toc_inserted and name == "2_preface.md":
             toc_file = Path(tmpdir) / "01__toc.md"
             with open(toc_file, "w", encoding="utf-8") as tf:
-                tf.write("\\tableofcontents\n\\clearpage\n\\pagestyle{fancy}\n")
+                tf.write("\\setcounter{tocdepth}{0}\n\\tableofcontents\n\\clearpage\n\\pagestyle{fancy}\n")  # parts and chapters only (Patrick, 2026-12-07)
             out_files.append(str(toc_file))
             toc_inserted = True
             if debug_log:
