@@ -1,13 +1,14 @@
 # 18 flagged Scripture quotes
 
 Made 2026-12-07 from `bin/scripture_audit.py scan` (task 1711). The checker flags 20 places; Luke 10:25-28 appears 3 times, so there are 18 distinct quotes.
-The RSVCE text comes from the catholic-quote-cache (BibleGateway RSVCE). Patrick's own printed RSV-CE has the final word. No quote in the book was changed. Some cached verses begin with a BibleGateway section heading (for example "The Christian's Call and Election"); that heading is not Scripture text.
+The RSVCE text comes from the catholic-quote-cache (BibleGateway RSVCE). Patrick's own printed RSV-CE has the final word. Decisions (2026-12-07, by the book's rules: RSV-CE wording, a marked ellipsis for an omission, cf. for a paraphrase): 3 quotes need a word fix, all in chapter 17 and sent as Doc Review proposals (Matthew 5:22, Matthew 5:28, Ephesians 4:4-6). The other 17 places keep their text. No quote is a paraphrase, so none needs cf. Some cached verses begin with a BibleGateway section heading (for example "The Christian's Call and Election"); that heading is not Scripture text.
 
 Earlier RSV check (task 2391, 2026-12-05): Matthew 5:22 and 5:28 print "Everyone" where the RSV has "every one"; Ephesians 4:6 also differs. Compare the texts below.
 
 ## 1. 1 John 4:12, 16, Chapter 03, line 10
 
 - **File:** `chapters/chapter_03.md` line 10
+- **Decision:** Keep as printed. The words match the RSV-CE; the omission between verses 12 and 16 is marked with an ellipsis and both verses are cited.
 - **What looks adapted:** words left out, marked with an ellipsis (...); joins words from verses that are not next to each other
 
 **As printed in the book:**
@@ -22,6 +23,7 @@ Earlier RSV check (task 2391, 2026-12-05): Matthew 5:22 and 5:28 print "Everyone
 ## 2. 2 Peter 1:3-4, Chapter 03, line 155
 
 - **File:** `chapters/chapter_03.md` line 155
+- **Decision:** Keep as printed. The words match the RSV-CE; the omitted words of verse 3 and "by which" in verse 4 fall inside the marked ellipsis.
 - **What looks adapted:** words left out, marked with an ellipsis (...)
 
 **As printed in the book:**
@@ -36,6 +38,7 @@ Earlier RSV check (task 2391, 2026-12-05): Matthew 5:22 and 5:28 print "Everyone
 ## 3. Matthew 6:24, Chapter 06, line 188
 
 - **File:** `chapters/chapter_06.md` line 188
+- **Decision:** Keep as printed. The words match the RSV-CE; the middle of the verse is left out and marked with an ellipsis.
 - **What looks adapted:** words left out, marked with an ellipsis (...)
 
 **As printed in the book:**
@@ -49,6 +52,7 @@ Earlier RSV check (task 2391, 2026-12-05): Matthew 5:22 and 5:28 print "Everyone
 ## 4. John 17:21, Chapter 06, line 281
 
 - **File:** `chapters/chapter_06.md` line 281
+- **Decision:** Keep as printed. The words match the RSV-CE; the middle of the verse is left out and marked with an ellipsis.
 - **What looks adapted:** words left out, marked with an ellipsis (...)
 
 **As printed in the book:**
@@ -62,6 +66,7 @@ Earlier RSV check (task 2391, 2026-12-05): Matthew 5:22 and 5:28 print "Everyone
 ## 5. John 6:67–68, Chapter 06, line 289
 
 - **File:** `chapters/chapter_06.md` line 289
+- **Decision:** Keep as printed. The words match the RSV-CE; two whole speeches from verses 67 and 68, quoted separately.
 - **What looks adapted:** quotes only part of the cited range (13 words; the 2 cited verses have about 29)
 
 **As printed in the book:**
@@ -76,6 +81,7 @@ Earlier RSV check (task 2391, 2026-12-05): Matthew 5:22 and 5:28 print "Everyone
 ## 6. Romans 13:1, 7, Chapter 07, line 111
 
 - **File:** `chapters/chapter_07.md` line 111
+- **Decision:** Keep as printed. The words match the RSV-CE; verse 1 whole, verses 2-6 left out with an ellipsis, verse 7 whole.
 - **What looks adapted:** words left out, marked with an ellipsis (...); joins words from verses that are not next to each other
 
 **As printed in the book:**
@@ -90,6 +96,7 @@ Earlier RSV check (task 2391, 2026-12-05): Matthew 5:22 and 5:28 print "Everyone
 ## 7. John 15:4-5, Chapter 10, line 376
 
 - **File:** `chapters/chapter_10.md` line 376
+- **Decision:** Keep as printed. The words match the RSV-CE; key-verse line; the omission between the two clauses is marked with an ellipsis.
 - **What looks adapted:** words left out, marked with an ellipsis (...); quotes only part of the cited range (15 words; the 2 cited verses have about 60)
 
 **As printed in the book:**
@@ -104,6 +111,7 @@ Earlier RSV check (task 2391, 2026-12-05): Matthew 5:22 and 5:28 print "Everyone
 ## 8. 1 Corinthians 6:19-20, Chapter 13, line 94
 
 - **File:** `chapters/chapter_13.md` line 94
+- **Decision:** Keep as printed. The words match the RSV-CE; one continuous phrase across verses 19-20, no words changed.
 - **What looks adapted:** quotes only part of the cited range (11 words; the 2 cited verses have about 49)
 
 **As printed in the book:**
@@ -118,6 +126,7 @@ Earlier RSV check (task 2391, 2026-12-05): Matthew 5:22 and 5:28 print "Everyone
 ## 9. Luke 10:25-28, Chapter 13, line 162
 
 - **File:** `chapters/chapter_13.md` line 162
+- **Decision:** Keep as printed. The words match the RSV-CE; verses 25, 27 and 28 quoted word for word as separate speeches; the passage is the cited range.
 - **What looks adapted:** quotes only part of the cited range (10 words; the 4 cited verses have about 83)
 
 **As printed in the book:**
@@ -134,6 +143,7 @@ Earlier RSV check (task 2391, 2026-12-05): Matthew 5:22 and 5:28 print "Everyone
 ## 10. 1 John 5:16-17, Chapter 14, line 149
 
 - **File:** `chapters/chapter_14.md` line 149
+- **Decision:** Keep as printed. The words match the RSV-CE; the end of verse 16 and all of verse 17, continuous.
 - **What looks adapted:** quotes only part of the cited range (29 words; the 2 cited verses have about 58)
 
 **As printed in the book:**
@@ -148,6 +158,7 @@ Earlier RSV check (task 2391, 2026-12-05): Matthew 5:22 and 5:28 print "Everyone
 ## 11. Genesis 1:27-28, Chapter 15, line 276
 
 - **File:** `chapters/chapter_15.md` line 276
+- **Decision:** Keep as printed. The words match the RSV-CE; the end of verse 27 and the start of verse 28, continuous (capital M only because the quote starts there).
 - **What looks adapted:** quotes only part of the cited range (19 words; the 2 cited verses have about 68)
 
 **As printed in the book:**
@@ -162,6 +173,7 @@ Earlier RSV check (task 2391, 2026-12-05): Matthew 5:22 and 5:28 print "Everyone
 ## 12. Luke 10:25-28, Chapter 15, line 300
 
 - **File:** `chapters/chapter_15.md` line 300
+- **Decision:** Same as number 9: keep as printed.
 - **What looks adapted:** quotes only part of the cited range (10 words; the 4 cited verses have about 83)
 - Same quote as number 9 (repeated place).
 
@@ -179,6 +191,7 @@ Earlier RSV check (task 2391, 2026-12-05): Matthew 5:22 and 5:28 print "Everyone
 ## 13. Matthew 5:21-22, Chapter 17, line 59
 
 - **File:** `chapters/chapter_17.md` line 59
+- **Decision:** CHANGE (proposed): "Everyone" becomes "Every one", the RSV-CE wording of Matthew 5:22.
 - **What looks adapted:** quotes only part of the cited range (12 words; the 2 cited verses have about 77)
 
 **As printed in the book:**
@@ -193,6 +206,7 @@ Earlier RSV check (task 2391, 2026-12-05): Matthew 5:22 and 5:28 print "Everyone
 ## 14. Matthew 5:27-28, Chapter 17, line 59
 
 - **File:** `chapters/chapter_17.md` line 59
+- **Decision:** CHANGE (proposed): "Everyone" becomes "Every one", the RSV-CE wording of Matthew 5:28.
 - **What looks adapted:** quotes only part of the cited range (16 words; the 2 cited verses have about 41)
 
 **As printed in the book:**
@@ -207,6 +221,7 @@ Earlier RSV check (task 2391, 2026-12-05): Matthew 5:22 and 5:28 print "Everyone
 ## 15. Colossians 3:12-14, Chapter 17, line 109
 
 - **File:** `chapters/chapter_17.md` line 109
+- **Decision:** Keep as printed. The words match the RSV-CE; verse 12's list and all of verse 14, each quoted word for word.
 - **What looks adapted:** quotes only part of the cited range (14 words; the 3 cited verses have about 58)
 
 **As printed in the book:**
@@ -222,6 +237,7 @@ Earlier RSV check (task 2391, 2026-12-05): Matthew 5:22 and 5:28 print "Everyone
 ## 16. Philippians 2:7-8, Chapter 17, line 157
 
 - **File:** `chapters/chapter_17.md` line 157
+- **Decision:** Keep as printed. The words match the RSV-CE; the narrating words "And being found in human form" stand outside the quotation marks; the quoted words are exact.
 - **What looks adapted:** quotes only part of the cited range (13 words; the 2 cited verses have about 45)
 
 **As printed in the book:**
@@ -236,6 +252,7 @@ Earlier RSV check (task 2391, 2026-12-05): Matthew 5:22 and 5:28 print "Everyone
 ## 17. Revelation 1:17-18, Chapter 17, line 201
 
 - **File:** `chapters/chapter_17.md` line 201
+- **Decision:** Keep as printed. The words match the RSV-CE; from the middle of verse 17 to the end of verse 18, continuous.
 - **What looks adapted:** quotes only part of the cited range (31 words; the 2 cited verses have about 57)
 
 **As printed in the book:**
@@ -250,6 +267,7 @@ Earlier RSV check (task 2391, 2026-12-05): Matthew 5:22 and 5:28 print "Everyone
 ## 18. Ephesians 4:4-6, Chapter 17, line 211
 
 - **File:** `chapters/chapter_17.md` line 211
+- **Decision:** CHANGE (proposed): "Father of all" becomes "Father of us all" (RSV-CE 4:6), and the semicolon after "baptism" becomes a comma (RSV-CE 4:5). The ellipsis after verse 4 stays.
 - **What looks adapted:** words left out, marked with an ellipsis (...); quotes only part of the cited range (19 words; the 3 cited verses have about 41)
 
 **As printed in the book:**
@@ -265,6 +283,7 @@ Earlier RSV check (task 2391, 2026-12-05): Matthew 5:22 and 5:28 print "Everyone
 ## 19. Ephesians 2:19-20, Chapter 17, line 223
 
 - **File:** `chapters/chapter_17.md` line 223
+- **Decision:** Keep as printed. The words match the RSV-CE; the end of verse 19 and verse 20, continuous.
 - **What looks adapted:** quotes only part of the cited range (21 words; the 2 cited verses have about 39)
 
 **As printed in the book:**
@@ -279,6 +298,7 @@ Earlier RSV check (task 2391, 2026-12-05): Matthew 5:22 and 5:28 print "Everyone
 ## 20. Luke 10:25-28, Chapter 17, line 299
 
 - **File:** `chapters/chapter_17.md` line 299
+- **Decision:** Same as number 9: keep as printed.
 - **What looks adapted:** quotes only part of the cited range (10 words; the 4 cited verses have about 83)
 - Same quote as number 9 (repeated place).
 

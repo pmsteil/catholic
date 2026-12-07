@@ -52,9 +52,7 @@ header-includes:
     \definecolor{crimsontext}{HTML}{8a2323}
     \definecolor{goldframe}{HTML}{be985c}
     \definecolor{pagecream}{HTML}{f8f6f0}
-    \selectcolormodel{gray}
-  - |
-    \AtEndDocument{\clearpage\ifodd\ReadonlyShipoutCounter\null\thispagestyle{empty}\clearpage\fi}
+    \pagecolor{pagecream}
   - |
     \usepackage{fontspec}
     \input{build/fontsetup.tex}
